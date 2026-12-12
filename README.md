@@ -1,72 +1,110 @@
 <div align="center">
 
-# Priyanshu Kumar Gupta
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,35:0f172a,70:1d4ed8,100:06b6d4&height=220&section=header&text=Priyanshu%20Kumar%20Gupta&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Engineering%20%E2%80%A2%20AI%2FML%20%E2%80%A2%20Applied%20Systems&descSize=18&descAlignY=62&descAlign=50" width="100%" />
 
-**Full-stack development · AI/ML · Practical software engineering**
+<a href="https://github.com/Coding-gurukul-8">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=19&duration=2800&pause=1000&color=38BDF8&center=true&vCenter=true&width=850&height=48&lines=Building+practical+systems+across+the+full+stack;Next.js+%2B+React+%2B+TypeScript+%2B+Express;TensorFlow+%2F+Keras+for+image-based+AI;PostgreSQL+%2B+Supabase+%2B+Redis+%2B+Realtime" alt="Engineering focus typing animation" />
+</a>
 
-[![GitHub](https://img.shields.io/badge/GitHub-Coding--gurukul--8-181717?style=for-the-badge&logo=github)](https://github.com/Coding-gurukul-8)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-2563eb?style=for-the-badge&logo=vercel)](https://priyanshu-kumar-gupta.vercel.app)
-[![Stationery World](https://img.shields.io/badge/Stationery%20World-Live-16a34a?style=for-the-badge&logo=vercel)](https://stationery-world.vercel.app)
+<br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-Coding--gurukul--8-020617?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Coding-gurukul-8)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Live-2563eb?style=for-the-badge&logo=vercel&logoColor=white)](https://priyanshu-kumar-gupta.vercel.app)
+[![Stationery World](https://img.shields.io/badge/Stationery%20World-Live-0f766e?style=for-the-badge&logo=vercel&logoColor=white)](https://stationery-world.vercel.app)
 
 </div>
 
-## About
+---
 
-I build complete web applications across frontend, backend, database, and deployment. My public GitHub work includes a stationery e-commerce platform, a multi-role restaurant operating system, an AI/ML crop disease project, and interactive portfolio software.
+## Engineering Profile
 
-Repository audit scope: all public repositories discovered for [Coding-gurukul-8](https://github.com/Coding-gurukul-8) at the time this README was created. Repository names, features, and technology stacks are based on repository contents and documentation rather than assumed from names alone.
+I design and build web products across the complete application lifecycle:
+**product interface → typed API → database → authentication → real-time updates → deployment**.
+
+My public work demonstrates experience with monorepo architecture, role-based systems,
+PostgreSQL/Supabase data models, Redis-backed state, React and Next.js interfaces,
+and collaborative TensorFlow/Keras machine-learning workflows.
+
+> This profile contains only capabilities and technologies verified in repository source or documentation.
 
 ---
 
-# Featured Engineering Projects
-
-> Only repositories with sufficient verified source material are listed as major projects. Public repositories for **IPL Victory Predictor** and **Edukul** were not found on this account, so they are not represented as completed projects.
+## Featured Engineering Systems
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### 1. Stationery World
-
-<a href="https://github.com/Coding-gurukul-8/Stationery_World">
-  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/Stationery_World" width="100%" alt="Stationery World repository preview"/>
-</a>
-
-A full-stack stationery e-commerce project with a React frontend and a Node.js/Express API.
-
-**Verified stack**
-
-`React 19` `Vite` `React Router` `Recharts` `Node.js` `Express` `Prisma` `PostgreSQL/Supabase` `JWT`
-
-**Repository**
-
-[View Stationery World](https://github.com/Coding-gurukul-8/Stationery_World) · [Live website](https://stationery-world.vercel.app)
-
-</td>
-<td width="50%" valign="top">
-
-### 2. DineLuxe / RestaurantOS
+### <a href="https://github.com/Coding-gurukul-8/DineLuxe">DineLuxe / RestaurantOS</a>
 
 <a href="https://github.com/Coding-gurukul-8/DineLuxe">
   <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/DineLuxe" width="100%" alt="DineLuxe repository preview"/>
 </a>
 
-A monorepo for a multi-role restaurant operating system spanning customer discovery and booking, dine-in operations, kitchen workflows, payments, delivery, inventory, staff, reporting, loyalty, and administration.
+**A multi-role restaurant operating platform**
 
-**Verified stack**
+A monorepo that coordinates customer discovery, reservations, queues, dine-in ordering,
+kitchen operations, payments, delivery, inventory, staff, reporting, loyalty,
+support, and platform administration.
 
-`Next.js 15` `React 19` `TypeScript` `Express` `Supabase/PostgreSQL` `Prisma` `Redis` `Socket.io` `Zod` `TanStack Query` `Zustand`
+```text
+Next.js / React 19
+        |
+        v
+Express + Zod + JWT/RBAC
+        |
+        +--> Supabase / PostgreSQL
+        +--> Redis
+        +--> Socket.IO
+        +--> External integrations
+```
 
-**Repository**
+**Core stack**
 
-[View DineLuxe](https://github.com/Coding-gurukul-8/DineLuxe)
+`Next.js 15` `React 19` `TypeScript` `Express` `Supabase` `PostgreSQL`
+`Prisma` `Redis` `Socket.IO` `Zod` `TanStack Query` `Zustand`
+
+[Repository](https://github.com/Coding-gurukul-8/DineLuxe)
+
+</td>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/Coding-gurukul-8/Stationery_World">Stationery World</a>
+
+<a href="https://github.com/Coding-gurukul-8/Stationery_World">
+  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/Stationery_World" width="100%" alt="Stationery World repository preview"/>
+</a>
+
+**Full-stack stationery e-commerce system**
+
+A product catalog and commerce application with a React/Vite interface and an
+Express API. The repository includes separate frontend and backend workspaces,
+Prisma/PostgreSQL data access, authentication utilities, and deployment setup.
+
+```text
+React / Vite
+     |
+     v
+Express REST API
+     |
+     v
+Prisma + PostgreSQL
+```
+
+**Core stack**
+
+`React 19` `Vite` `React Router` `Recharts` `Node.js`
+`Express` `Prisma` `PostgreSQL` `Supabase` `JWT`
+
+[Repository](https://github.com/Coding-gurukul-8/Stationery_World)
+· [Live deployment](https://stationery-world.vercel.app)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-### 3. Crop Disease Detection
+### <a href="https://github.com/Coding-gurukul-8/crop-disease-detection">Crop Disease Detection</a>
 
 <a href="https://github.com/Coding-gurukul-8/crop-disease-detection">
   <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/crop-disease-detection" width="100%" alt="Crop Disease Detection repository preview"/>
@@ -74,34 +112,38 @@ A monorepo for a multi-role restaurant operating system spanning customer discov
 
 **Collaborative AI/ML project**
 
-An image-based crop disease detection system for leaf-image uploads and disease diagnosis, with prevention and management guidance. The repository documents work by Priyanshu Kumar Gupta and multiple teammates.
+An image-based leaf disease detection system that combines TensorFlow/Keras model
+work, a FastAPI service, PostgreSQL persistence, and a React/TypeScript interface.
+The repository credits multiple collaborators.
 
-**Verified stack**
+**Core stack**
 
-`TensorFlow` `Keras` `Python` `FastAPI` `PostgreSQL` `React` `TypeScript`
+`TensorFlow` `Keras` `Python` `FastAPI` `PostgreSQL`
+`React` `TypeScript`
 
-**Repository**
-
-[View Crop Disease Detection](https://github.com/Coding-gurukul-8/crop-disease-detection)
+[Repository](https://github.com/Coding-gurukul-8/crop-disease-detection)
 
 </td>
 <td width="50%" valign="top">
 
-### 4. Animated Developer Portfolio
+### <a href="https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta">Animated Developer Portfolio</a>
 
 <a href="https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta">
-  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/priyanshu-kumar-gupta" width="100%" alt="Animated developer portfolio preview"/>
+  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/priyanshu-kumar-gupta" width="100%" alt="Portfolio repository preview"/>
 </a>
 
-A Next.js portfolio with multiple themed experiences, a mini-game, and a no-login visual editor for updating profile and project content.
+**Interactive personal portfolio**
 
-**Verified stack**
+A Next.js portfolio featuring multiple visual themes, an animated interface,
+a mini-game, and a no-login visual editor for profile and project content.
 
-`Next.js 16` `React 19` `TypeScript` `Tailwind CSS` `Framer Motion` `Lucide`
+**Core stack**
 
-**Repository**
+`Next.js 16` `React 19` `TypeScript` `Tailwind CSS`
+`Framer Motion` `Lucide`
 
-[View portfolio source](https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta) · [Live website](https://priyanshu-kumar-gupta.vercel.app)
+[Repository](https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta)
+· [Live deployment](https://priyanshu-kumar-gupta.vercel.app)
 
 </td>
 </tr>
@@ -109,53 +151,132 @@ A Next.js portfolio with multiple themed experiences, a mini-game, and a no-logi
 
 ---
 
-# More Experiments & Repositories
+## Engineering Capabilities
 
-## Forked Project
+| Domain | Implementation evidence |
+|---|---|
+| Full-stack web apps | React, Next.js, Node.js, Express, REST APIs |
+| Database architecture | PostgreSQL, Supabase, Prisma, schema and migration files |
+| Authentication and authorization | JWTs, role-based middleware, tenant boundaries |
+| Real-time systems | Socket.IO events and branch/user rooms |
+| Caching and background state | Redis, in-memory fallback, jobs and scheduling |
+| AI/ML application development | TensorFlow/Keras, image preprocessing, model training, API serving |
+| Frontend systems | TypeScript, Tailwind, TanStack Query, Zustand, React Router |
+| Deployment | Vite/Next.js builds, Vercel configuration, environment setup |
 
-### Online_VLMS
+---
 
-`Forked movie-ordering project`
+## Technology Stack
 
-This repository is inherited from [jeetshaw04/Online-Movie-Order](https://github.com/jeetshaw04/Online-Movie-Order). The README identifies the original author as Jeet Shaw. It contains a static movie-ordering interface with stock updates, movie updates, reviews, statistics, cart, checkout, and administrator pages.
+<div align="center">
 
-The inherited application is not presented as an original full-project authorship claim. Verify commit history and file ownership before attributing any specific implementation to me.
+### Languages
 
-[View repository](https://github.com/Coding-gurukul-8/Online_VLMS) · [Original repository](https://github.com/jeetshaw04/Online-Movie-Order)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white)
 
-## Early Experiments and Prototypes
+### Application and Frameworks
 
-### Crop Disease Detection Prototype
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-The [crop-disease-detection-prototype](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype) repository is a standalone frontend experiment built around Vite/React. It has no README describing its relationship to the main project, and it is not being counted as a second major crop-disease product.
+### Data, ML and Infrastructure
 
-### PKG_Demo
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=black)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-[PKG_Demo](https://github.com/Coding-gurukul-8/PKG_Demo) is an early HTML learning repository. Its README identifies it as a first trial repository.
+</div>
 
-## Empty or Profile-Preparation Repositories
+---
 
-- [Priyanshu_Gupta_](https://github.com/Coding-gurukul-8/Priyanshu_Gupta_) is currently empty and is not featured as a completed project.
-- [Coding-gurukul-8](https://github.com/Coding-gurukul-8/Coding-gurukul-8) is the profile repository currently being prepared.
+## GitHub Analytics
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api?username=Coding-gurukul-8&show_icons=true&include_all_commits=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=020617" height="170" alt="GitHub statistics"/>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Coding-gurukul-8&layout=compact&theme=tokyonight&hide_border=true&bg_color=020617&langs_count=8" height="170" alt="Top languages"/>
+
+<br/>
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=Coding-gurukul-8&theme=tokyonight&hide_border=true&background=020617" height="170" alt="GitHub contribution streak"/>
+
+</div>
 
 ---
 
 ## Repository Map
 
-| Repository | Classification | Verified summary |
+| Repository | Classification | Technical status |
 |---|---|---|
-| [Stationery_World](https://github.com/Coding-gurukul-8/Stationery_World) | Featured Original Project | React and Node/Express stationery e-commerce application |
-| [DineLuxe](https://github.com/Coding-gurukul-8/DineLuxe) | Featured Original Project | Multi-role restaurant operating monorepo |
-| [crop-disease-detection](https://github.com/Coding-gurukul-8/crop-disease-detection) | Collaborative Project | TensorFlow/Keras crop disease detection with FastAPI, PostgreSQL, React, and TypeScript |
-| [priyanshu-kumar-gupta](https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta) | Featured Original Project | Next.js animated portfolio and visual editor |
-| [Online_VLMS](https://github.com/Coding-gurukul-8/Online_VLMS) | Forked Project | Static movie-ordering fork originally by Jeet Shaw |
-| [crop-disease-detection-prototype](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype) | Prototype / Experiment | Standalone frontend prototype; not counted as a separate major product |
-| [PKG_Demo](https://github.com/Coding-gurukul-8/PKG_Demo) | Early Experiment | First HTML repository |
-| [Priyanshu_Gupta_](https://github.com/Coding-gurukul-8/Priyanshu_Gupta_) | Empty | No source currently available |
-| [Coding-gurukul-8](https://github.com/Coding-gurukul-8/Coding-gurukul-8) | Profile Repository | GitHub profile README |
+| [DineLuxe](https://github.com/Coding-gurukul-8/DineLuxe) | Featured original project | Verified monorepo with documented implementation areas |
+| [Stationery_World](https://github.com/Coding-gurukul-8/Stationery_World) | Featured original project | Verified React + Node/Express application |
+| [crop-disease-detection](https://github.com/Coding-gurukul-8/crop-disease-detection) | Collaborative AI/ML project | Verified TensorFlow/Keras, FastAPI, PostgreSQL, React, TypeScript |
+| [priyanshu-kumar-gupta](https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta) | Featured portfolio project | Verified Next.js portfolio and visual editor |
+| [Online_VLMS](https://github.com/Coding-gurukul-8/Online_VLMS) | Forked project | Inherited from [jeetshaw04/Online-Movie-Order](https://github.com/jeetshaw04/Online-Movie-Order); original authorship is not claimed |
+| [crop-disease-detection-prototype](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype) | Prototype / experiment | Frontend experiment; not counted as a separate major product |
+| [PKG_Demo](https://github.com/Coding-gurukul-8/PKG_Demo) | Early experiment | HTML first-trial repository |
+| [Priyanshu_Gupta_](https://github.com/Coding-gurukul-8/Priyanshu_Gupta_) | Empty repository | No source currently available |
+| [Coding-gurukul-8](https://github.com/Coding-gurukul-8/Coding-gurukul-8) | Profile repository | GitHub profile README |
+
+---
+
+## More Experiments
+
+<details>
+<summary><b>Online_VLMS — forked movie-ordering project</b></summary>
+
+This repository is a fork of
+[jeetshaw04/Online-Movie-Order](https://github.com/jeetshaw04/Online-Movie-Order).
+The inherited README credits Jeet Shaw and describes stock updates, movie updates,
+reviews, movie statistics, ordering, cart, administrator, and checkout pages.
+Any personal contribution should be verified through commit history before
+attribution.
+
+[View repository](https://github.com/Coding-gurukul-8/Online_VLMS)
+
+</details>
+
+<details>
+<summary><b>Crop disease prototype</b></summary>
+
+[crop-disease-detection-prototype](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype)
+contains a Vite/React frontend prototype and is not treated as a separate major
+crop-disease product.
+
+</details>
+
+<details>
+<summary><b>PKG_Demo and empty repositories</b></summary>
+
+- [PKG_Demo](https://github.com/Coding-gurukul-8/PKG_Demo) is an early HTML trial repository.
+- [Priyanshu_Gupta_](https://github.com/Coding-gurukul-8/Priyanshu_Gupta_) is currently empty.
+
+</details>
+
+---
 
 ## Verification Notes
 
-- No public **IPL Victory Predictor** repository was found under `Coding-gurukul-8`.
-- No public **Edukul** repository was found under `Coding-gurukul-8`.
-- DineLuxe documentation explicitly records implemented source areas and also identifies incomplete integrations or inconsistencies. The README describes the project based on source and documentation, not as a guarantee that every named integration is fully production-ready.
+- Public repositories for **IPL Victory Predictor** and **Edukul** were not found under this account and are not represented as completed projects.
+- DineLuxe source documentation identifies both implemented areas and incomplete integrations or inconsistencies; this README does not claim that every optional integration is production-complete.
+- Repository discovery, README content, source structure, package manifests, fork status, and language metadata were used to classify the account.
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:1d4ed8,100:06b6d4&height=120&section=footer" width="100%" />
+
+</div>
