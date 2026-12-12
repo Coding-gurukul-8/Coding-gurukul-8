@@ -9,12 +9,29 @@
 <br/>
 
 [![GitHub](https://img.shields.io/badge/GitHub-Coding--gurukul--8-020617?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Coding-gurukul-8)
+[![Repositories](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FCoding-gurukul-8&query=%24.public_repos&label=Public%20Repos&style=for-the-badge&logo=github&logoColor=white&labelColor=020617&color=2563eb)](https://github.com/Coding-gurukul-8?tab=repositories)
 [![Portfolio](https://img.shields.io/badge/Portfolio-Live-2563eb?style=for-the-badge&logo=vercel&logoColor=white)](https://priyanshu-kumar-gupta.vercel.app)
 [![Stationery World](https://img.shields.io/badge/Stationery%20World-Live-0f766e?style=for-the-badge&logo=vercel&logoColor=white)](https://stationery-world.vercel.app)
 
 </div>
 
 ---
+
+<div align="center">
+
+```text
+┌──────────────────────────────────────────────────────────────────────────┐
+│  OPERATOR       : Priyanshu Kumar Gupta                                  │
+│  PRIMARY DOMAIN : Full-Stack Web Systems + AI/ML Applications            │
+│  SYSTEM LAYER   : Interface  →  API  →  Auth  →  Data  →  Realtime       │
+│  ACTIVE STACK   : Next.js / React / TypeScript / Node / Python           │
+│  DATA LAYER     : PostgreSQL / Supabase / Prisma / Redis                 │
+│  DELIVERY       : GitHub / Vercel / Environment-based Configuration      │
+│  DIRECTIVE      : Build practical systems and verify before shipping     │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+</div>
 
 ## Engineering Profile
 
@@ -65,6 +82,8 @@ Express + Zod + JWT/RBAC
 `Prisma` `Redis` `Socket.IO` `Zod` `TanStack Query` `Zustand`
 
 [Repository](https://github.com/Coding-gurukul-8/DineLuxe)
+![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/DineLuxe?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
+![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/DineLuxe?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
 
 </td>
 <td width="50%" valign="top">
@@ -98,6 +117,8 @@ Prisma + PostgreSQL
 
 [Repository](https://github.com/Coding-gurukul-8/Stationery_World)
 · [Live deployment](https://stationery-world.vercel.app)
+![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/Stationery_World?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
+![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/Stationery_World?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
 
 </td>
 </tr>
@@ -122,6 +143,8 @@ The repository credits multiple collaborators.
 `React` `TypeScript`
 
 [Repository](https://github.com/Coding-gurukul-8/crop-disease-detection)
+![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/crop-disease-detection?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
+![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/crop-disease-detection?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
 
 </td>
 <td width="50%" valign="top">
@@ -144,10 +167,45 @@ a mini-game, and a no-login visual editor for profile and project content.
 
 [Repository](https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta)
 · [Live deployment](https://priyanshu-kumar-gupta.vercel.app)
+![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/priyanshu-kumar-gupta?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
+![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/priyanshu-kumar-gupta?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
 
 </td>
 </tr>
 </table>
+
+---
+
+## System Architecture Patterns
+
+```mermaid
+flowchart LR
+    A[React / Next.js Interface] --> B[Typed API Client]
+    B --> C[Express / FastAPI]
+    C --> D{Authorization}
+    D --> E[JWT / Role Middleware]
+    D --> F[Zod / Request Validation]
+    E --> G[Service Layer]
+    F --> G
+    G --> H[(PostgreSQL / Supabase)]
+    G --> I[(Redis Cache / State)]
+    G --> J[Socket.IO / Realtime]
+    G --> K[TensorFlow / Keras]
+```
+
+<details>
+<summary><b>Architecture principles used across projects</b></summary>
+
+| Principle | Implementation direction |
+|---|---|
+| Separation of concerns | UI, API, middleware, services, persistence, and integrations remain distinct |
+| Typed contracts | TypeScript and Zod or typed frontend/API boundaries |
+| Defense in depth | Authentication, authorization, validation, and environment configuration |
+| Stateful consistency | PostgreSQL transactions, Prisma/Supabase schemas, and explicit tenant context |
+| Live coordination | Redis-backed state and Socket.IO event delivery where applicable |
+| Honest delivery | Optional integrations and incomplete areas are documented instead of claimed |
+
+</details>
 
 ---
 
