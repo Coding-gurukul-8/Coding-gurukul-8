@@ -33,15 +33,16 @@ def gen_stars(W, H, n, seed):
     return [(r.uniform(0, W), r.uniform(0, H * .92), r.uniform(.6, 1.7), r.uniform(0, 6.28), r.choice([(255, 255, 255), (186, 230, 253), (221, 214, 254)])) for _ in range(n)]
 
 def draw_stars(img, stars, f, speed=.22, xoff=0, W=None):
-    d = ImageDraw.Draw(img)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     for x, y, r, ph, col in stars:
         a = .35 + .65 * (.5 + .5 * math.sin(f * speed + ph)); rr = r * S * (.8 + .5 * a)
         xx = (x + xoff) % W if W else x
         d.ellipse([xx * S - rr, y * S - rr, xx * S + rr, y * S + rr], fill=col + (int(255 * a),))
+    img.alpha_composite(layer)
 
 def shooting_star(img, f, start, x0, y0, length=130, dur=14, dx=-1, dy=.55):
     if not (start <= f < start + dur): return
-    p = (f - start) / dur; d = ImageDraw.Draw(img)
+    p = (f - start) / dur; layer = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     hx, hy = x0 + dx * length * 1.6 * p * -1 * -1, y0 + dy * length * 1.6 * p
     hx = x0 + dx * length * 1.6 * p
     n = 14
@@ -49,6 +50,7 @@ def shooting_star(img, f, start, x0, y0, length=130, dur=14, dx=-1, dy=.55):
         t0, t1 = i / n, (i + 1) / n
         a = int(255 * (1 - t0) * math.sin(math.pi * p))
         d.line([(hx - dx * length * t0) * S, (hy - dy * length * t0) * S, (hx - dx * length * t1) * S, (hy - dy * length * t1) * S], fill=(255, 255, 255, a), width=max(1, int(2.4 * S * (1 - t0))))
+    img.alpha_composite(layer)
 
 # ------------------------------------------------------------------ sprites
 def planet_sprite(r, base, light=(-.5, -.6), ring=None, bands=0, seed=1):
@@ -204,8 +206,19 @@ def typed(img, full_layer, x0, text, font, nchars):
     wpx = int(font.getlength(text[:nchars])) + 2
     clip = full_layer.crop((0, 0, x0 + wpx, full_layer.size[1])); img.alpha_composite(clip, (0, 0)); return x0 + wpx
 
+BAYER = (np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]) / 15 - .5) * 5
+
 def save_gif(frames, name, colors, dur, hold=0):
-    pal = [im.convert("RGB").quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE) for im in frames]
+    rgb = [im.convert("RGB") for im in frames]; w, h = rgb[0].size
+    picks = rgb[::max(1, len(rgb) // 12)]
+    sheet = Image.new("RGB", (w, h * len(picks)))
+    for i, im in enumerate(picks): sheet.paste(im, (0, h * i))
+    master = sheet.quantize(colors=232, method=Image.Quantize.MEDIANCUT, kmeans=2)
+    keys = [SKIN, HAIR, HOOD, HOOD_D, CYAN, (255,255,255), (48,72,150), (250,204,21), (229,72,77), (52,211,153),
+            (244,114,182), (56,189,248), (167,139,250), (245,158,11), (255,160,172), (70,46,34), (34,160,90), (220,38,38)]
+    master.putpalette((master.getpalette()[:232 * 3] + [c for k in keys for c in k])[:768])
+    off = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w, None]
+    pal = [Image.fromarray(np.clip(np.asarray(im) + off, 0, 255).astype("uint8")).quantize(palette=master, dither=Image.Dither.NONE) for im in rgb]
     ds = [dur] * len(frames); ds[-1] += hold
     out = os.path.join(ASSETS, name); pal[0].save(out, save_all=True, append_images=pal[1:], duration=ds, loop=0, optimize=True, disposal=1)
     print(name, os.path.getsize(out) // 1024, "KB,", len(frames), "frames")
@@ -238,7 +251,8 @@ def scene_hero():
     while f_sub.getlength(sub_txt) > 590 * S: f_sub = ImageFont.truetype(SANS, f_sub.size - 1)
     f_tag = F(MONO, 14); tag = "Building ideas into digital experiences."
     smoke = []; frames = []
-    for f in range(N):
+    for i_ in range(N * 2):
+        f = i_ / 2
         img = BG.copy(); draw_stars(img, stars, f)
         shooting_star(img, f, 22, 560, 40); shooting_star(img, f, 78, 840, 120, length=110)
         # floating planets
@@ -251,18 +265,18 @@ def scene_hero():
         # rocket crossing frames 44..92
         if 40 <= f <= 96:
             t = (f - 40) / 56; rx, ry = 395 + 255 * t ** 1.3, 470 - 560 * t ** 1.5
-            smoke.append([rx, ry + 6, random.uniform(-.4, .4), random.uniform(.3, 1.0), 6, 0])
-            ang = math.degrees(math.atan2(255 * 1.3 * t ** .3, 560 * 1.5 * t ** .5)) * .9
+            smoke.append([rx, ry + 6, random.uniform(-.2, .2), random.uniform(.15, .5), 4, 0])
+            ang = math.degrees(math.atan2(255 * 1.3 * t ** .3, 560 * 1.5 * t ** .5))
             draw_rocket(img, rx, ry, ang, .42, 40 * (1 + .12 * math.sin(f * 2.2)), f)
         sm = Image.new("RGBA", img.size, (0, 0, 0, 0)); sdr = ImageDraw.Draw(sm)
         for p in smoke:
-            a = max(0, 1 - p[5] / 34); r = (p[4] + p[5] * .9) * S; sdr.ellipse([p[0] * S - r, p[1] * S - r, p[0] * S + r, p[1] * S + r], fill=(205, 200, 232, int(120 * a))); p[0] += p[2]; p[1] += p[3]; p[5] += 1
+            a = max(0, 1 - p[5] / 34); r = (p[4] + p[5] * .9) * S; sdr.ellipse([p[0] * S - r, p[1] * S - r, p[0] * S + r, p[1] * S + r], fill=(205, 200, 232, int(120 * a))); p[0] += p[2]; p[1] += p[3]; p[5] += .5
         smoke[:] = [p for p in smoke if p[5] < 34]
         img = Image.alpha_composite(img, sm.filter(ImageFilter.GaussianBlur(4 * S)))
         # boy + bubble
         (HOOKS["hero"](img, f) if "hero" in HOOKS else boy(img, 700, 334, f, k=1.0, mode="wave"))
         if f >= 6:
-            pulse = 1 + .035 * math.sin(f * .45); bubble(img, 592, 92, "Hi, everyone!", 17, pulse)
+            q = min(1, (f - 6) / 7); pulse = (1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2) * .5 + .5; bubble(img, 592, 92, "Hi, everyone!", 17, pulse)
         # typed text
         draw_hey = typed(img, hey, x0, "> HEY, I'M", f_hey, int((f - 2) * 1.6))
         end = typed(img, title, x0, "PRIYANSHU KUMAR GUPTA", f_title, int((f - 9) * 1.1))
@@ -280,8 +294,8 @@ def scene_hero():
             if (f // 4) % 2 == 0 and n < len(tag) + 14: d.rectangle([x0 + f_tag.getlength(tag[:n]) + 3 * S, 262 * S, x0 + f_tag.getlength(tag[:n]) + 11 * S, 278 * S], fill=CYAN + (255,))
         frames.append(finish(img, W, H))
         if f == 100: frames[-1].save(os.path.join(ASSETS, "hero-wave-static.png"), optimize=True)
-        if f in (14, 38, 60, 100): frames[-1].save(f"/tmp/h_{f:03d}.png")
-    save_gif(frames, "hero-wave.gif", 56, 70, hold=500)
+        pass
+    save_gif(frames, "hero-wave.gif", 255, 40, hold=800)
 
 # ================================================================== SCENE 2: coding-boy
 CODE = [("const", "kw", " developer = {"), ("  name:", "pl", ' "Priyanshu Kumar Gupta",'), ("  stack:", "pl", ' ["React", "Node.js", "Java"],'),
@@ -353,12 +367,12 @@ def scene_footer():
     big = planet_sprite(52, (120, 80, 220), ring=(196, 181, 253), bands=4); mid = planet_sprite(26, (60, 190, 170)); small = planet_sprite(15, (240, 120, 130)); dust = planet_sprite(34, (92, 120, 200), bands=6)
     f_msg = F(BOLD, 22); f_end = F(MONO, 12)
     frames = []; smoke = []
-    for f in range(N):
+    for f in range(-48, N):
         img = BG.copy()
-        for stars, sp in layers: draw_stars(img, stars, f, speed=.2, xoff=-sp * W * f / N, W=W)
+        for stars, sp in layers: draw_stars(img, stars, f, speed=.20944, xoff=-sp * W * f / N, W=W)
         span = W + 400
         def sx(x0, mult): return (x0 - mult * span * f / N) % span - 200
-        paste_c(img, big, sx(700, 1), 70 + 4 * math.sin(f * .06)); paste_c(img, mid, sx(250, 1), 160); paste_c(img, small, sx(480, 2), 52); paste_c(img, dust, sx(900, 1), 150)
+        paste_c(img, big, sx(700, 1), 70 + 4 * math.sin(f * .05236)); paste_c(img, mid, sx(250, 1), 160); paste_c(img, small, sx(480, 2), 52); paste_c(img, dust, sx(900, 1), 150)
         shooting_star(img, f, 30, 760, 30, length=120)
         # waving boy on a small planet drifting through
         bx = (900 - 1.0 * (W + 460) * f / N) ; 
@@ -366,9 +380,9 @@ def scene_footer():
             g = Image.new("RGBA", img.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
             gd.ellipse([(bx - 120) * S, 214 * S, (bx + 120) * S, 454 * S], fill=(22, 14, 58, 255), outline=(103, 232, 249, 190), width=3 * S); img.alpha_composite(g)
             (HOOKS["footer"](img, bx, 220, f) if "footer" in HOOKS else boy(img, bx, 220, f, k=.6, mode="wave"))
-            if bx < 700: bubble(img, bx - 58, 104, "See you in orbit!", 13, 1 + .03 * math.sin(f * .4))
+            if bx < 700: bubble(img, bx - 58, 104, "See you in orbit!", 13, 1 + .03 * math.sin(f * .41888))
         # rocket (heading right), parked horizontally with bob
-        ry = 120 + 7 * math.sin(f * .13); rx = 420
+        ry = 120 + 7 * math.sin(f * .15708); rx = 420
         smoke.append([rx - 30, ry + random.uniform(-3, 3), random.uniform(-2.6, -1.6), random.uniform(-.2, .2), 5, 0])
         sm = Image.new("RGBA", img.size, (0, 0, 0, 0)); sdr = ImageDraw.Draw(sm)
         for p in smoke:
@@ -380,7 +394,7 @@ def scene_footer():
         d = ImageDraw.Draw(img)
         d.text((W / 2 * S, 243 * S), "Always learning. Always building. Always exploring.", font=f_msg, fill=(248, 250, 252, 255), anchor="mm")
         d.text((W / 2 * S, 266 * S), "END OF TRANSMISSION  ·  SEE YOU IN ORBIT", font=f_end, fill=CYAN + (255,), anchor="mm")
-        frames.append(finish(img, W, H))
+        if f >= 0: frames.append(finish(img, W, H))
         if f in (20, 70): frames[-1].save(f"/tmp/f_{f:03d}.png")
     save_gif(frames, "footer-flight.gif", 56, 75)
 

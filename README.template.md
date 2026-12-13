@@ -126,7 +126,7 @@ Everything else in my public profile, listed as it really is:
 
 <img src="assets/header-journey.svg" width="100%" alt="06 — My journey through code">
 
-<img src="assets/space-background.svg" width="100%" alt="Constellation: every contribution is another star in my developer universe.">
+<img src="assets/space-background.svg" width="100%" alt="My journey through code: 2023 first repository, July 2025 first HTML page, today building full-stack projects, 2027 B.Tech graduation.">
 
 <a href="https://github.com/Coding-gurukul-8"><img width="100%" alt="Contribution activity graph for Coding-gurukul-8" src="https://github-readme-activity-graph.vercel.app/graph?username=Coding-gurukul-8&bg_color=0a0e2c&color=22d3ee&line=a78bfa&point=ffffff&area=true&area_color=7c3aed&hide_border=true&custom_title=Contributions%20across%20the%20galaxy"></a>
 

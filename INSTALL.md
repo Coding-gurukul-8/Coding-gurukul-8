@@ -10,7 +10,7 @@
    ```
 4. Open https://github.com/Coding-gurukul-8 and hard-refresh.
 
-Regenerate assets: `pip install pillow numpy`, then `python tools/gen_rocket.py`, `python tools/gen_svgs.py` and `python tools/gen_v2.py` (run inside `tools/`).
+Regenerate assets: `pip install pillow numpy`, then `python tools/gen_rocket.py`, `python tools/gen_svgs.py` and `python tools/gen_v2.py`, then `python tools/gen_v3.py` and `python tools/gen_v5_svg.py` (run inside `tools/`).
 
 ## Making a project banner clickable
 Edit `links.json` and put the real URL in `repo` (and/or `demo`) for a project, then:

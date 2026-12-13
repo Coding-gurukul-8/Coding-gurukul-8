@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFilter
 import gen_v2 as G
 from gen_v2 import S, F, BOLD, SANS, MONO, MONOB, CYAN, ASSETS, make_bg, gen_stars, draw_stars, save_gif, finish, bubble, paste_c, planet_sprite, shooting_star
 from boy3 import boy3, sparkle, lightbulb
+import boy3 as boy_mod
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LINKS = json.load(open(os.path.join(ROOT, "links.json")))
@@ -53,10 +54,10 @@ def banner_text(img, num, title, tagline, status, stack, accent, link_key):
 
 def make_banner(fn, key, num, title, tagline, status, stack, accent, scene, seed, N=36):
     W, H = 880, 196; base = banner_base(W, H, accent, seed); banner_text(base, num, title, tagline, status, stack, accent, key); frames = []
-    for f in range(N):
-        img = base.copy(); scene(img, f, N, accent); frames.append(finish(img, W, H))
-        if f == 12 or f == 22 and key == 'ipl': frames[-1].save(f"/tmp/b_{key}.png")
-    save_gif(frames, fn, 48, 80)
+    boy_mod.PERIOD[0] = N
+    for i in range(N * 2):
+        img = base.copy(); scene(img, i / 2, N, accent); frames.append(finish(img, W, H))
+    save_gif(frames, fn, 255, 40)
 
 def pen(d, x, y, ang, col, L=34):
     a = math.radians(ang); ux, uy = math.cos(a), math.sin(a); px, py = -uy, ux
@@ -114,7 +115,7 @@ def scene_dine(img, f, N, acc):
             ph = (u0 * 2 + q / 3) % 1; sx = hx + (q - 1) * 14 * S + 4 * S * math.sin(ph * 6.28 * 2); sy = ty - 52 * S - ph * 30 * S
             dd.line([sx, sy, sx + 3 * S * math.sin(ph * 12), sy - 8 * S], fill=(226, 232, 240, int(200 * (1 - ph))), width=2 * S)
     pulse = 1 + .04 * math.sin(2 * math.pi * u0 * 4); show = .25 < u0 < .7
-    boy3(img, bx, by, f, k, dict(arm_r=(-50, -105), arm_l=(132, 48), mouth="open", brow=(.5, -.1), look=(-.8, -.3), tilt=-4 + 3 * math.sin(2 * math.pi * u0), hr=tray))
+    boy3(img, bx, by, f, k, dict(arm_r=(20, -80), arm_l=(132, 48), mouth="open", brow=(.5, -.1), look=(-.8, -.3), tilt=-4 + 3 * math.sin(2 * math.pi * u0), hr=tray))
     if show: bubble(img, 640, 52, "ORDER UP!", 13, pulse)
 
 # ---- scene 3: IPL
@@ -175,7 +176,7 @@ def scene_crop(img, f, N, acc):
     def mag(im, hx, hy, a_, kk):
         dd = ImageDraw.Draw(im); ux, uy = math.cos(mdir), math.sin(mdir)
         ex, ey = hx + ux * 26 * S, hy + uy * 26 * S; dd.line([hx, hy, ex, ey], fill=(120, 80, 40, 255), width=5 * S)
-        cx, cy = ex + ux * 24 * S, ey + uy * 24 * S; dd.ellipse([cx - 25 * S, cy - 25 * S, cx + 25 * S, cy + 25 * S], fill=(186, 230, 253, 60), outline=(226, 232, 240, 255), width=4 * S)
+        cx, cy = ex + ux * 24 * S, ey + uy * 24 * S; gls = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(gls).ellipse([cx - 25 * S, cy - 25 * S, cx + 25 * S, cy + 25 * S], fill=(186, 230, 253, 55), outline=(226, 232, 240, 255), width=4 * S); im.alpha_composite(gls); dd = ImageDraw.Draw(im)
         dd.arc([cx - 18 * S, cy - 18 * S, cx + 18 * S, cy + 18 * S], 200, 260, fill=(255, 255, 255, 220), width=2 * S)
     boy3(img, bx, by, f, k, dict(arm_r=("ik", -40, -78, 1), arm_l=(100, 92), mouth="o" if (u * 3) % 1 < .5 else "smile", brow=(.8, -.3), look=(-1, 0), tilt=-3, hr=mag))
 
@@ -188,11 +189,11 @@ def scene_edukul(img, f, N, acc):
         w_, h_ = 22 * sc, 28 * sc
         d.rounded_rectangle([(x - w_ / 2) * S, (y - h_ / 2) * S, (x + w_ / 2) * S, (y + h_ / 2) * S], radius=3 * S, fill=col + (255,)); d.rectangle([(x - w_ / 2) * S, (y - h_ / 2) * S, (x - w_ / 2 + 4 * sc) * S, (y + h_ / 2) * S], fill=(15, 23, 42, 160)); d.line([(x - 3) * S, (y - 5 * sc) * S, (x + 7 * sc) * S, (y - 5 * sc) * S], fill=(255, 255, 255, 200), width=S)
     # open book in hands (flip animation)
-    bkx, bky = bx + 0 * k, by - 66 * k
+    bkx, bky = bx + 0 * k, by - 84 * k
     def book(im, hx, hy, a_, kk):
         pass
     boy3(img, bx, by, f, k, dict(arm_r=("ik", 13, -66, 1), arm_l=("ik", -13, -66, -1), mouth="smile", brow=(.3, -.2), look=(0, .9), tilt=5 + 2 * math.sin(2 * math.pi * u), eyes="open"))
-    d = ImageDraw.Draw(img); cx, cy = bx * S, (by - 66 * k) * S
+    d = ImageDraw.Draw(img); cx, cy = bx * S, (by - 84 * k) * S
     for sg in (-1, 1):
         d.polygon([(cx, cy - 16 * S), (cx + sg * 34 * S, cy - 22 * S), (cx + sg * 34 * S, cy + 12 * S), (cx, cy + 18 * S)], fill=(248, 250, 252, 255), outline=(148, 163, 184, 255))
         for q in range(3): d.line([cx + sg * 6 * S, cy - 8 * S + q * 7 * S, cx + sg * 28 * S, cy - 12 * S + q * 6.5 * S], fill=(148, 163, 184, 255), width=S)
@@ -221,9 +222,10 @@ def run_banners(only=None):
 
 # ================================================================= hero (waving boy with personality)
 def hero_boy(img, f):
-    wv = math.sin(f * .55)
+    boy_mod.PERIOD[0] = 120; loop = boy_mod.loop
+    wv = math.sin(f * loop(.55))
     looking_text = f < 46
-    pose = dict(arm_r=(-38, -76 + 26 * wv), arm_l=("ik", -20, -52, -1) if False else (112, 96), wave_fingers=True,
+    pose = dict(arm_r=(-38 + 7 * wv, -76 + 26 * math.sin(f * loop(.55) - .7)), arm_l=("ik", -20, -52, -1) if False else (112, 96), wave_fingers=True,
                 mouth="open" if (f // 8) % 3 != 2 else "grin", brow=(.5 + .4 * (f % 40 < 6), -.15), look=(-1, .15) if looking_text else (0, -.1) if f < 80 else (-.5, 0),
                 tilt=5 * math.sin(f * .1), eyes="happy" if (f // 30) % 4 == 3 and f % 30 < 8 else "open", foot_tap=True)
     boy3(img, 700, 334, f, 1.22, pose)
@@ -233,6 +235,7 @@ def run_hero():
 
 # ================================================================= activity day-in-the-life
 def scene_activity():
+    boy_mod.PERIOD[0] = 150
     W, H, N = 880, 330, 150
     BG = make_bg(W, H, 5); stars = gen_stars(W, H, 80, 11); code_font = F(MONO, 14); cw = code_font.getlength("M") / S
     px0, py0, px1, py1 = 440, 24, 836, 268
@@ -311,8 +314,225 @@ def scene_activity():
 
 def run_footer():
     def fb(img, bx, by, f):
-        boy3(img, bx, by, f, .62, dict(arm_r=(-38, -76 + 26 * math.sin(f * .5)), arm_l=(112, 96), wave_fingers=True, mouth="open", brow=(.5, -.1), look=(-.3, 0), tilt=4 * math.sin(f * .1), foot_tap=True))
+        boy3(img, bx, by, f, .62, dict(arm_r=(-38 + 7 * math.sin(f * boy_mod.loop(.5)), -76 + 26 * math.sin(f * boy_mod.loop(.5) - .7)), arm_l=(112, 96), wave_fingers=True, mouth="open", brow=(.5, -.1), look=(-.3, 0), tilt=4 * math.sin(f * boy_mod.loop(.1)), foot_tap=True))
     G.HOOKS["footer"] = fb; G.scene_footer()
+
+
+# ================================================================= v4 scenes
+def seg(u, a, b): return ease(clamp01((u - a) / (b - a)))
+
+def hero_boy(img, f):
+    boy_mod.PERIOD[0] = 120; w = boy_mod.loop
+    s = math.sin(f * w(.42)); lag = math.sin(f * w(.42) - .6)
+    if 40 <= f <= 96: t = (f - 40) / 56; look = (-1 + .5 * t, .7 - 1.5 * t); tilt = -6 * math.sin(math.pi * t)
+    else: look = (-.2, 0); tilt = 2.5 * math.sin(f * w(.1))
+    talking = 6 <= f < 34
+    boy3(img, 700, 334, f, 1.22, dict(arm_r=(-14 + 5 * s, -88 + 26 * lag), arm_l=(108, 94), wave_fingers=True,
+         mouth=("open" if int(f / 3) % 2 else "o") if talking else "grin", brow=(.5, -.15), look=look, tilt=tilt))
+
+def fist(img, x, y, k=.88):
+    d = ImageDraw.Draw(img); r = 6 * k
+    d.ellipse([(x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S], fill=(247, 194, 150, 255), outline=(150, 90, 64, 255), width=S)
+    for i in (-1, 0, 1): d.line([(x + i * 3 * k - 1) * S, (y - 2 * k) * S, (x + i * 3 * k - 1) * S, (y + 4 * k) * S], fill=(196, 130, 94, 255), width=S)
+
+def box(d, x0, y0, x1, y1, r, fill, outline=None, w=1.5): rrect(d, (x0, y0, x1, y1), r, fill=fill, outline=outline, w=w)
+def label(d, x, y, s, size, col, font=None, anchor="mm"): d.text((x * S, y * S), s, font=F(font or BOLD, size), fill=col, anchor=anchor)
+def phone(d, cx, cy, w, h, screen=(14, 22, 58, 255)):
+    box(d, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, min(w, h) * .18, (12, 14, 24, 255), (203, 213, 225, 255))
+    box(d, cx - w / 2 + 3, cy - h / 2 + 4, cx + w / 2 - 3, cy + h / 2 - 4, min(w, h) * .1, screen)
+
+def scene_stationery(img, f, N, acc):
+    d = ImageDraw.Draw(img); u = f / N; k = .88; bx, by = 790, 184
+    hy = -72; lx, rx = -34, -8      # both hands on one push bar
+    barx, bary = bx - 40, by + hy * k
+    cx = bx - 118; top = bary + 4
+    for i, col in enumerate([(250, 204, 21), (96, 165, 250), (244, 114, 182)]):
+        v = (u + i / 3) % 1; ix = cx - 26 + i * 26; y = lerp(14, top + 14, seg(v, 0, .55) ** 2)
+        if v < .9:
+            if i == 0: pen(d, ix, y, -65 + 20 * v, col, 30)
+            elif i == 1: box(d, ix - 11, y - 14, ix + 11, y + 14, 2, col + (255,), (30, 64, 175, 255))
+            else: box(d, ix - 17, y - 5, ix + 17, y + 5, 2, col + (255,))
+    pts = [(cx - 54, top), (cx + 50, top), (cx + 36, top + 44), (cx - 40, top + 44)]
+    d.polygon([(a * S, c * S) for a, c in pts], fill=(14, 22, 64, 255))
+    for a, c in zip(pts, pts[1:] + pts[:1]): d.line([a[0] * S, a[1] * S, c[0] * S, c[1] * S], fill=acc + (255,), width=3 * S)
+    for gx in range(-36, 40, 18): d.line([(cx + gx) * S, (top + 2) * S, (cx + gx * .8) * S, (top + 42) * S], fill=acc + (150,), width=S)
+    d.line([(cx + 36) * S, (top + 44) * S, (cx + 30) * S, (by - 16) * S, (cx - 34) * S, (by - 16) * S], fill=(226, 232, 240, 255), width=3 * S)
+    for wx in (cx - 30, cx + 26):
+        d.ellipse([(wx - 8) * S, (by - 16) * S, (wx + 8) * S, by * S], fill=(15, 23, 42, 255), outline=(226, 232, 240, 255), width=2 * S)
+        a = -4 * math.pi * u
+        for q in range(3): d.line([wx * S, (by - 8) * S, (wx + 7 * math.cos(a + q * 2.09)) * S, (by - 8 + 7 * math.sin(a + q * 2.09)) * S], fill=(226, 232, 240, 255), width=S)
+    hx1, hx2 = bx + lx * k, bx + rx * k
+    boy3(img, bx, by, f, k, dict(arm_r=("at", rx, hy), arm_l=("at", lx, hy), mouth="grin", look=(-.9, .3), walk=4 * math.pi * u * 2, tilt=2 * math.sin(2 * math.pi * u)))
+    d = ImageDraw.Draw(img)
+    d.line([(cx + 50) * S, top * S, (hx1 - 8) * S, bary * S, (hx2 + 8) * S, bary * S], fill=(226, 232, 240, 255), width=5 * S, joint="curve")
+    for hx in (hx1, hx2): fist(img, hx, bary)
+
+def scene_dine(img, f, N, acc):
+    d = ImageDraw.Draw(img); u = f / N; k = .84; by = 182; cream = (253, 230, 138, 255)
+    # restaurant door and sign
+    box(d, 506, 44, 566, 184, 6, (40, 24, 30, 255), acc + (255,), 2.5)
+    opening = seg(u, .02, .1) - seg(u, .28, .36)
+    box(d, 511, 50, 561, 183, 3, (255, 196, 110, 255))
+    box(d, 511, 50, 561 - 40 * opening, 183, 3, (96, 52, 40, 255), acc + (255,))
+    box(d, 500, 16, 572, 38, 6, (20, 16, 40, 255), acc + (255,)); label(d, 536, 27, "DineLuxe", 11, cream)
+    walk = seg(u, .12, .42); seated = u >= .44 and u < .97
+    bx = lerp(548, 746, walk)
+    tx = 746
+    if seated: box(d, tx - 34, 78, tx + 34, 184, 10, (92, 42, 58, 255), acc + (200,))
+    if not seated:
+        px, py = 30, -112
+        boy3(img, bx, by, f, k, dict(arm_r=("at", px, py), arm_l=(106, 94), mouth="smile", look=(.9, -.1), walk=(u * N * .5) if .12 < u < .42 else None))
+        d = ImageDraw.Draw(img); hx, hy = bx + px * k, by + py * k
+        phone(d, hx + 3, hy - 12, 20, 34, (240, 253, 244, 255))
+        for i in range(4):
+            for j in range(4):
+                if (i * 3 + j * 5 + i * j) % 3 != 1: box(d, hx - 3 + i * 3.2, hy - 19 + j * 3.2, hx - .5 + i * 3.2, hy - 16.5 + j * 3.2, 0, (15, 23, 42, 255))
+        fist(img, hx + 3, hy + 1, k)
+        if u < .42 and u > .06: bubble(img, bx + 80, 40, "Table booked ✓", 11)
+    else:
+        tap = math.sin(u * N * .9) if .52 < u < .66 else 0
+        px, py = -12, -76
+        boy3(img, tx, 196, f, k, dict(arm_r=("at", 14 + 2 * tap, py + 3 * abs(tap)), arm_l=("at", px, py), mouth="grin" if u > .8 else "smile", eyes="happy" if u > .86 else "open", look=(-.3, .8) if u < .72 else (-.6, .5), tilt=-3), legs=False)
+        d = ImageDraw.Draw(img)
+        box(d, tx - 66, 140, tx + 66, 150, 4, (226, 232, 240, 255)); box(d, tx - 6, 150, tx + 6, 184, 2, (148, 163, 184, 255))
+        hx, hy = tx + px * k, 196 + py * k
+        phone(d, hx + 6, hy - 6, 22, 36); 
+        for i in range(3): box(d, hx - 1, hy - 18 + i * 8, hx + 13, hy - 12 + i * 8, 2, (acc if u > .55 + i * .03 else (71, 85, 105)) + (255,))
+        fist(img, hx - 2, hy + 6, k)
+        # phone order screen, enlarged
+        if .5 < u < .72:
+            box(d, 590, 30, 680, 122, 10, (12, 16, 40, 250), acc + (255,), 2)
+            label(d, 635, 43, "MENU", 10, cream)
+            for i, item in enumerate(["Paneer tikka", "Butter naan", "Lime soda"]):
+                on = u > .55 + i * .04; y = 60 + i * 17
+                label(d, 598, y, item, 9, (226, 232, 240, 255), SANS, "lm"); box(d, 662, y - 6, 674, y + 6, 3, (52, 211, 153, 255) if on else (51, 65, 85, 255))
+            box(d, 602, 108, 668, 119, 5, acc + (255,)); label(d, 635, 113.5, "PLACE ORDER", 7.5, (20, 16, 40, 255))
+        if .7 <= u < .82: bubble(img, 635, 62, "Order placed ✓", 11)
+        if u >= .78:
+            e = seg(u, .78, .86); fx = lerp(900, tx + 34, e)
+            d = ImageDraw.Draw(img); d.ellipse([(fx - 26) * S, 134 * S, (fx + 26) * S, 143 * S], fill=(241, 245, 249, 255))
+            if u < .89: d.pieslice([(fx - 20) * S, 112 * S, (fx + 20) * S, 164 * S], 180, 360, fill=(203, 213, 225, 255))
+            else:
+                d.pieslice([(fx - 17) * S, 124 * S, (fx + 17) * S, 152 * S], 180, 360, fill=(234, 120, 40, 255))
+                for q in (-8, 0, 8): d.arc([(fx + q - 4) * S, 104 * S, (fx + q + 4) * S, 122 * S], 100, 260, fill=(226, 232, 240, 255), width=S)
+    label(d, 640, 176 if u < .44 else 18, ["SCAN IN", "GET A SEAT", "ORDER ON PHONE", "FOOD SERVED"][0 if u < .2 else 1 if u < .5 else 2 if u < .8 else 3], 10, cream, MONOB)
+
+def scene_ipl(img, f, N, acc):
+    d = ImageDraw.Draw(img); u = f / N; k = .88; bx, by = 640, 182
+    keys = [(0, -10, -82, -112), (.22, -16, -90, -128), (.34, 2, -66, -30), (.42, 18, -72, 4), (.56, 10, -108, -62), (.72, 6, -108, -70), (1, -10, -82, -112)]
+    for (t0, *a), (t1, *c) in zip(keys, keys[1:]):
+        if t0 <= u <= t1: e = ease((u - t0) / (t1 - t0)); gx, gy, ang = (lerp(p, q, e) for p, q in zip(a, c)); break
+    a = math.radians(ang); ux, uy = math.cos(a), math.sin(a)
+    low = (gx + ux * 11, gy + uy * 11)
+    boy3(img, bx, by, f, k, dict(arm_r=("at", *low), arm_l=("at", gx, gy), mouth="smirk" if u < .42 else "grin", brow=(.2, .6) if u < .42 else (.7, -.1), look=(1, -.2) if u < .42 else (1, -.6), tilt=3))
+    d = ImageDraw.Draw(img)
+    hx, hy = bx + gx * k, by + gy * k
+    P = lambda l, w: ((hx + ux * l - uy * w) * S, (hy + uy * l + ux * w) * S)
+    d.line([P(-7, 0), P(20, 0)], fill=(30, 41, 59, 255), width=int(5 * S))
+    for l in (-4, 2, 8, 14): d.line([P(l, -2.5), P(l + 2, 2.5)], fill=(100, 116, 139, 255), width=S)
+    d.polygon([P(19, -3), P(27, -7), P(66, -7.5), P(69, -4), P(69, 4), P(66, 7.5), P(27, 7), P(19, 3)], fill=(232, 190, 118, 255), outline=(130, 84, 36, 255))
+    d.line([P(28, 0), P(64, 0)], fill=(196, 148, 82, 255), width=2 * S)
+    fist(img, hx, hy); fist(img, bx + low[0] * k, by + low[1] * k)
+    d = ImageDraw.Draw(img)
+    cx_, cy_ = bx + (18 + 52) * k, by - 72 * k
+    if u < .42: e = u / .42; p = (lerp(874, cx_, e), lerp(64, cy_, e) + 22 * math.sin(math.pi * e) * e)
+    else: e = (u - .42) / .25; p = (lerp(cx_, 890, e), lerp(cy_, -12, e)) if e < 1 else None
+    if p:
+        if u >= .42:
+            for q in range(1, 6): d.ellipse([(p[0] - q * 10 - 2) * S, (p[1] + q * 5 - 2) * S, (p[0] - q * 10 + 2) * S, (p[1] + q * 5 + 2) * S], fill=(254, 202, 202, 255))
+        d.ellipse([(p[0] - 6) * S, (p[1] - 6) * S, (p[0] + 6) * S, (p[1] + 6) * S], fill=(220, 38, 38, 255), outline=(254, 226, 226, 255), width=S)
+    if .42 <= u < .5: sparkle(d, cx_ * S, cy_ * S, (20 - (u - .42) * 150) * S)
+    r = .45 + .28 * seg(u, .42, .6) - .28 * seg(u, .9, 1)
+    label(d, 724, 14, "WIN PROBABILITY", 9, (203, 213, 225, 255), MONOB, "lm")
+    box(d, 724, 22, 864, 34, 6, (244, 114, 182, 255)); box(d, 724, 22, 724 + 140 * r, 34, 6, acc + (255,))
+
+def leaf(d, cx, cy, sx, sy, ang, spots=True):
+    a = math.radians(ang); ca, sa = math.cos(a), math.sin(a)
+    R = lambda x, y: ((cx + x * ca - y * sa) * S, (cy + x * sa + y * ca) * S)
+    q = [i / 12 - 1 for i in range(25)]
+    d.polygon([R(t * sx, sy * (1 - t * t) ** .9) for t in q] + [R(-t * sx, -sy * (1 - t * t) ** .9) for t in q], fill=(34, 150, 84, 255), outline=(167, 243, 208, 255))
+    d.line([R(-sx, 0), R(sx, 0)], fill=(190, 242, 210, 255), width=S)
+    for vx in (-.5, -.1, .3):
+        for sg in (-1, 1): d.line([R(vx * sx, 0), R((vx + .25) * sx, sg * sy * .6)], fill=(150, 220, 180, 255), width=S)
+    if spots:
+        for px, py in ((-.42, -.3), (.1, .34), (.52, -.2)):
+            x, y = R(px * sx, py * sy); r = sy * .13 * S; d.ellipse([x - r * 1.5, y - r * 1.5, x + r * 1.5, y + r * 1.5], fill=(214, 180, 50, 255)); d.ellipse([x - r, y - r, x + r, y + r], fill=(110, 62, 26, 255))
+
+def scene_crop(img, f, N, acc):
+    d = ImageDraw.Draw(img); u = f / N; k = .88; bx, by = 800, 184
+    d.polygon([(a * S, c * S) for a, c in [(520, 160), (580, 160), (572, 188), (528, 188)]], fill=(180, 90, 60, 255))
+    d.line([550 * S, 160 * S, 552 * S, 100 * S], fill=(60, 130, 80, 255), width=4 * S)
+    leaf(d, 526, 134, 24, 13, 25, False); leaf(d, 558, 90, 48, 28, -22)
+    px, py = -52, -100; bob = 1.5 * math.sin(2 * math.pi * u * 2)
+    hx, hy = bx + px * k, by + py * k + bob; phx, phy = hx - 22, hy - 4
+    scanning = u < .6
+    if scanning:
+        beam = Image.new("RGBA", img.size, (0, 0, 0, 0)); bd = ImageDraw.Draw(beam)
+        bd.polygon([((phx - 27) * S, (phy - 4) * S), (590 * S, 56 * S), (590 * S, 128 * S)], fill=(34, 211, 238, 50))
+        sy = 56 + 72 * (.5 - .5 * math.cos(2 * math.pi * u / .3))
+        bd.line([526 * S, sy * S, 594 * S, sy * S], fill=(103, 232, 249, 255), width=2 * S); img.alpha_composite(beam)
+    boy3(img, bx, by, f, k, dict(arm_r=("at", 22, -62), arm_l=("at", px, py + bob / k), mouth="smile" if scanning else "o" if u < .7 else "smile", brow=(.5, .2), look=(-1, .1), tilt=-4))
+    d = ImageDraw.Draw(img)
+    phone(d, phx, phy, 54, 90, (10, 30, 34, 255)); leaf(d, phx, phy - 6, 20, 12, -22)
+    for i, (ox, oy) in enumerate([(-9, -2), (2, -4), (9, -13)]):
+        if u > .18 + i * .12: box(d, phx + ox - 5, phy + oy - 5, phx + ox + 5, phy + oy + 5, 1, None, (248, 113, 113, 255), 1.3)
+    label(d, phx, phy - 32, "SCAN", 7.5, (103, 232, 249, 255), MONOB)
+    box(d, phx - 20, phy + 22, phx + 20, phy + 26, 2, (51, 65, 85, 255)); box(d, phx - 20, phy + 22, phx - 20 + 40 * clamp01(u / .6), phy + 26, 2, acc + (255,))
+    fist(img, hx - 2, hy + 16)
+    if u >= .62:
+        box(d, 586, 14, 706, 52, 8, (12, 30, 30, 250), acc + (255,), 2)
+        label(d, 646, 27, "Spots detected", 11, (248, 250, 252, 255)); label(d, 646, 42, "View guidance →", 9, acc + (255,), SANS)
+    elif scanning: label(d, 632, 176, "SCANNING LEAF" + "." * (int(u * 20) % 4), 10, (103, 232, 249, 255), MONOB, "lm")
+
+def scene_edukul(img, f, N, acc):
+    d = ImageDraw.Draw(img); u = f / N; k = .9; bx, by = 790, 202
+    reading = u < .42 or u >= .94
+    # large view of the phone screen
+    cx, cy = 560, 98; phone(d, cx, cy, 104, 172, (18, 20, 54, 255))
+    label(d, cx, cy - 71, "EDUKUL", 12, (221, 214, 254, 255))
+    cols = [(244, 114, 182), (56, 189, 248), (250, 204, 21), (52, 211, 153), (167, 139, 250), (249, 115, 22)]
+    if u < .2:
+        label(d, cx - 42, cy - 56, "Library", 9, (203, 213, 225, 255), SANS, "lm")
+        for r in range(3):
+            y = cy - 45 + r * 38
+            for c in range(4):
+                x = cx - 40 + c * 21; box(d, x, y, x + 17, y + 30, 2, cols[(r * 4 + c) % 6] + (255,)); box(d, x + 3, y + 5, x + 14, y + 8, 0, (255, 255, 255, 255))
+            box(d, cx - 44, y + 31, cx + 44, y + 34, 0, (120, 90, 160, 255))
+        if u > .11: box(d, cx - 21, cy - 9, cx, cy + 25, 3, None, (255, 255, 255, 255), 2.5)
+    else:
+        box(d, cx - 44, cy - 58, cx + 44, cy + 70, 4, (248, 247, 240, 255))
+        label(d, cx, cy - 47, "Chapter 1", 10, (40, 30, 90, 255))
+        hl = int(seg(u, .22, .9) * 9)
+        for i in range(10):
+            y = cy - 32 + i * 10
+            if i == hl: box(d, cx - 40, y - 4, cx + 40, y + 4, 2, (253, 224, 71, 255))
+            box(d, cx - 37, y - 1, cx + (37 if i % 3 else 18), y + 1, 0, (100, 100, 130, 255))
+    # desk scene: phone in one hand, pen in the other
+    write = 0 if reading else (u - .42) / .52; row = min(4, int(write * 5)); along = (write * 5) % 1
+    pen_t = (16 + 2 * math.sin(u * 40), -62) if reading else (6 + 30 * along, -66 + row * 2.2 + 1.2 * math.sin(f * 2.4))
+    boy3(img, bx, by, f, k, dict(arm_r=("at", *pen_t), arm_l=("at", -44, -84), mouth="smile", look=(-.9, .3) if reading else (.3, 1), tilt=-7 if reading else 6), legs=False)
+    d = ImageDraw.Draw(img)
+    box(d, 672, 152, 874, 164, 4, (126, 82, 190, 255)); box(d, 682, 164, 694, 194, 0, (80, 50, 130, 255)); box(d, 852, 164, 864, 194, 0, (80, 50, 130, 255))
+    nx = bx + 2; box(d, nx - 6, 134, nx + 52, 154, 2, (250, 250, 245, 255), (148, 163, 184, 255)); box(d, nx - 46, 136, nx - 8, 154, 2, (236, 236, 228, 255), (148, 163, 184, 255))
+    done = 5 if u < .42 and f > 0 and False else write * 5
+    for i in range(5):
+        e = clamp01(done - i)
+        if e > 0: d.line([(nx - 1) * S, (138 + i * 3.4) * S, (nx - 1 + 46 * e) * S, (138 + i * 3.4) * S], fill=(40, 60, 160, 255), width=S)
+    lhx, lhy = bx - 44 * k, by - 84 * k; phone(d, lhx - 4, lhy - 10, 22, 38, (248, 247, 240, 255))
+    for i in range(5): box(d, lhx - 11, lhy - 22 + i * 5, lhx + 3, lhy - 20.5 + i * 5, 0, (100, 100, 130, 255))
+    fist(img, lhx - 1, lhy + 4, k)
+    rhx, rhy = bx + pen_t[0] * k, by + pen_t[1] * k
+    pen(d, rhx - 3, rhy + 2, 118, (56, 189, 248), 24); fist(img, rhx, rhy - 3, k)
+    label(d, 668, 24, "READ ON PHONE" if reading else "WRITE NOTES", 10, (221, 214, 254, 255), MONOB)
+
+NEW = dict(zip(["stationery-world", "dineluxe", "ipl", "crop", "edukul"], [scene_stationery, scene_dine, scene_ipl, scene_crop, scene_edukul]))
+SCENES = [s[:8] + (NEW[s[1]],) for s in SCENES]
+LENGTH = {"stationery-world": 45, "dineluxe": 100, "ipl": 40, "crop": 60, "edukul": 80}
+
+def run_banners(only=None):
+    for i, (fn, key, num, title, tag, st, stack, acc, sc) in enumerate(SCENES):
+        if only and key not in only: continue
+        make_banner(fn, key, num, title, tag, st, stack, acc, sc, seed=i + 1, N=LENGTH[key])
 
 if __name__ == "__main__":
     w = sys.argv[1:] or ["banners", "hero", "activity", "footer"]
