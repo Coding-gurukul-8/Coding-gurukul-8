@@ -21,7 +21,7 @@ def _fabric(c, ox, oy):
     px = np.array(c).astype(float)
     ys = (np.arange(px.shape[0]) - oy) % 256; xs = (np.arange(px.shape[1]) - ox) % 256
     cloth = (px[..., 2] > px[..., 0] + 22) & (px[..., 2] < 225)
-    px[..., :3] += .12 * (_weave[np.ix_(ys, xs)] * cloth)[..., None]
+    px[..., :3] += 0 * (_weave[np.ix_(ys, xs)] * cloth)[..., None]
     return Image.fromarray(np.clip(px, 0, 255).astype("uint8"), "RGBA")
 
 PERIOD = [120]
@@ -77,7 +77,7 @@ def _dome(m, r):
 def _light(h, base, spec=.08, shine=20, warm=False):
     gy, gx = np.gradient(h); n = np.dstack((-gx, -gy, np.ones_like(h))); n /= np.linalg.norm(n, axis=2, keepdims=True)
     lam = n @ LIGHT; wrap = np.clip((lam + .35) / 1.35, 0, 1)[..., None]
-    shadow = np.array([.50, .30, .32] if warm else [.36, .32, .52])
+    shadow = np.array([.70, .52, .50] if warm else [.36, .32, .52])
     lit = np.array([1.14, 1.09, 1.03])
     col = np.array(base, float) * (shadow + (lit - shadow) * wrap ** 1.15)
     col += 255 * spec * (np.clip(n @ HALF, 0, 1) ** shine)[..., None]
@@ -149,7 +149,7 @@ def _head(P, t, k):
     # back hair and ears
     over(solid(mask([(-17.5, -6), (-17, -22), (0, -28), (17, -22), (17.5, -6), (15, 6), (-15, 6)]), (40, 27, 26), 9))
     for sg in (-1, 1):
-        over(solid(mask([(sg * 15, -3), (sg * 19.4, -3.5), (sg * 19.6, 2), (sg * 17, 7), (sg * 15, 6)]), (214, 150, 112), 2.4, warm=True))
+        over(solid(mask([(sg * 15, -3), (sg * 19.4, -3.5), (sg * 19.6, 2), (sg * 17, 7), (sg * 15, 6)]), (242, 194, 160), 2.4, warm=True))
         strokes([(bez((sg * 16.2, -1.5), (sg * 19, -1), (sg * 16.4, 4)), (150, 84, 66, 170), .7)], .25)
     # face: one height field with brow ridge, sockets, nose, cheeks, lips and chin
     face = [(-16.2, -9), (-12, -19), (0, -21), (12, -19), (16.2, -9), (15.8, 3), (13.4, 12), (7.6, 19.6), (3, 22.4), (0, 22.8), (-3, 22.4), (-7.6, 19.6), (-13.4, 12), (-15.8, 3)]
@@ -157,18 +157,20 @@ def _head(P, t, k):
     relief = (1.5 * g(-7.4, -5.6, 5.5, 1.9) + 1.5 * g(7.4, -5.6, 5.5, 1.9) - 2.1 * g(-7.2, .2, 4.6, 3) - 2.1 * g(7.2, .2, 4.6, 3)
               + 2.4 * g(0, 2.5, 1.7, 6.5) + 2.7 * g(0, 7.6, 2.3, 2.1) + 1.1 * g(-2.6, 8.4, 1.4, 1.3) + 1.1 * g(2.6, 8.4, 1.4, 1.3)
               + .9 * g(-10, 6, 4.5, 3.5) + .9 * g(10, 6, 4.5, 3.5) + .9 * g(0, 13.6, 3.8, 1.1) + 1.0 * g(0, 16.6, 3.4, 1.2) - .9 * g(0, 18.8, 4, 1) + 1.4 * g(0, 21, 3.6, 2.2))
-    over(solid(fm, (218, 164, 130), 13, relief, spec=.10, shine=14, warm=True))
-    for sg in (-1, 1): soft(sg * 9.6, 7.2, 4.2, 3, (204, 98, 90), 52, fm); soft(sg * 7.3, -1.6, 4.4, 2.6, (130, 70, 60), 45, fm)
-    soft(0, 8.4, 2.4, 2, (210, 96, 80), 55, fm); soft(0, 19, 10, 5, (100, 78, 90), 38, fm); soft(0, 11.6, 5, 1.4, (108, 80, 86), 34, fm)
+    over(solid(fm, (246, 202, 170), 13, relief, spec=.10, shine=14, warm=True))
+    for sg in (-1, 1): soft(sg * 9.6, 7.2, 4.2, 3, (232, 122, 116), 48, fm); soft(sg * 7.3, -1.6, 4.4, 2.6, (176, 112, 100), 26, fm)
+    soft(0, 8.4, 2.4, 2, (210, 96, 80), 55, fm); soft(0, 19, 10, 5, (160, 128, 134), 16, fm); soft(0, 11.6, 5, 1.4, (170, 130, 130), 12, fm)
     # nostrils and nose base
     strokes([(bez((-3.4, 8), (-3.6, 10), (-1.8, 9.8)), (140, 74, 60, 190), .65), (bez((3.4, 8), (3.6, 10), (1.8, 9.8)), (140, 74, 60, 190), .65),
              (bez((-1.4, 10.2), (0, 11), (1.4, 10.2)), (150, 84, 66, 130), .7)], .18)
     # eyes
     for sg in (-1, 1):
-        ex, ey = sg * 7.2, .1
+        ex, ey = sg * 7.3, .1
         if eyes in ("open", "half"):
             o = 1 if eyes == "open" else .45
             top = bez((ex - 4.1, ey + .2), (ex - .4 * sg, ey - 4.6 * o), (ex + 4.1, ey)); bot = bez((ex + 4.1, ey), (ex, ey + 3), (ex - 4.1, ey + .2))
+            em = Image.new("L", (size, size), 0); ImageDraw.Draw(em).polygon([p(*q) for q in top + bot], fill=255)
+            top = [(ex + (a - ex) * 1.08, ey + (b_ - ey) * 1.12) for a, b_ in top]; bot = [(ex + (a - ex) * 1.08, ey + (b_ - ey) * 1.12) for a, b_ in bot]
             em = Image.new("L", (size, size), 0); ImageDraw.Draw(em).polygon([p(*q) for q in top + bot], fill=255)
             eye = Image.new("RGBA", (size, size), (236, 232, 230, 255)); ed = ImageDraw.Draw(eye)
             ix, iy = ex + lx * 1.3, ey - .1 + ly * .8
@@ -184,11 +186,8 @@ def _head(P, t, k):
             strokes([(arc, (44, 22, 22, 255), .9)])
         # eyebrows made of individual hairs
         by = -7.2 - br * 1.8; inner, mid, outer = (ex - sg * 4.3, by + bt * 1.5 + .5), (ex + sg * .6, by - 1.6), (ex + sg * 5.2, by - bt * 1.4 + .6)
-        spine = bez(inner, mid, outer); hairs = [(spine, (46, 28, 24, 150), 1.25)]
-        for i in range(46):
-            s = i / 46; a = spine[int(s * 14)]; jx, jy = rng.uniform(-.3, .3), rng.uniform(-.75, .75) * (1 - .6 * s)
-            hairs.append(([(a[0] + jx, a[1] + jy + .35), (a[0] + jx + sg * 1.7, a[1] + jy - .55)], (32, 18, 16, 215), .24))
-        strokes(hairs)
+        upper = bez(inner, (mid[0], mid[1] - 1.1), outer); lower = bez(outer, (mid[0], mid[1] + .5), (inner[0], inner[1] + 1.7))
+        lay = Image.new("RGBA", (size, size), (58, 36, 30, 255)); lay.putalpha(mask(upper + lower, 4).filter(ImageFilter.GaussianBlur(.18 * u))); over(lay)
     # mouth
     lip_u, lip_l, inside = (164, 82, 76, 255), (188, 102, 94, 255), (70, 24, 30, 255)
     def fill(pts, col): 
@@ -208,21 +207,24 @@ def _head(P, t, k):
         strokes([([(-6.1, tl - .2), (-3, 15), (0, 15.3), (3, 15), (6.1, tr - .2)], (112, 46, 48, 255), .6)])
     soft(0, 16.6, 2.2, .8, (255, 205, 190), 85, fm)
     # hair: lit volume plus hundreds of swept strands
-    hair = [(-16.6, 1), (-18.4, -11), (-15.5, -22), (-6, -28), (6, -29.6), (15, -25), (18.6, -15), (16.8, 1), (15.2, -8), (13, -13.5), (7, -15.4), (0, -13), (-8, -13.6), (-13.6, -11), (-15.2, -5)]
+    hair = [(-16.6, 1), (-18.6, -11), (-16.4, -21), (-10, -27.5), (-1, -31), (9, -31.5), (16, -26.5), (18.8, -16), (16.8, 1), (15.2, -8), (13.2, -13.5), (8, -15.8), (0, -13.4), (-8, -13.2), (-13.8, -10.6), (-15.2, -5)]
     hm = mask(hair)
-    sh = Image.new("RGBA", (size, size), (90, 44, 40, 0)); sh.putalpha(ImageChops.multiply(ImageChops.offset(hm, 0, int(2.2 * u)).filter(ImageFilter.GaussianBlur(1.1 * u)), fm).point(lambda v: v * 120 // 255)); over(sh)
-    lump = 1.6 * g(2, -21, 10, 5) + .9 * g(-9, -20, 5, 4)
-    over(solid(hm, (50, 34, 30), 8, lump, spec=.14, shine=12))
+    sh = Image.new("RGBA", (size, size), (150, 90, 80, 0)); sh.putalpha(ImageChops.multiply(ImageChops.offset(hm, 0, int(2 * u)).filter(ImageFilter.GaussianBlur(1.2 * u)), fm).point(lambda v: v * 95 // 255)); over(sh)
+    over(solid(hm, (48, 31, 27), 9, 2.2 * g(3, -23, 11, 6), spec=.10, shine=10))
     lay = Image.new("RGBA", (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for i in range(900):
-        root = (rng.uniform(-22, 16), rng.uniform(-29, -8))
-        lean = (root[0] + 8) / 26                                   # flow bends from upswept to side-swept
-        end = (root[0] + 8 + rng.uniform(-1, 1), root[1] - 3.6 + 6.4 * lean + rng.uniform(-.5, .5))
-        mid = (root[0] + 3.2, root[1] - 4.4 + 2 * lean)
-        glow = math.exp(-((root[0] + 4) / 10) ** 2 - ((root[1] + 22) / 4.5) ** 2)
-        base = np.array((26, 17, 17)) + rng.uniform(0, 24) * np.array((1.0, .72, .58)) + glow * np.array((78, 52, 36))
-        d.line([p(*q) for q in bez(root, mid, end)], fill=tuple(int(v) for v in base) + (185,), width=max(1, int(.34 * u)), joint="curve")
-    lay.putalpha(ImageChops.multiply(lay.getchannel("A"), hm)); over(lay)
+    def lock(a_, b_, c_, width, col):
+        pts = bez(a_, b_, c_); side1, side2 = [], []
+        for i, q in enumerate(pts):
+            n0, n1 = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]; dx, dy = n1[0] - n0[0], n1[1] - n0[1]; L = math.hypot(dx, dy) or 1
+            w = width * math.sin(math.pi * (i + .6) / (len(pts) + .2)) / 2
+            side1.append(p(q[0] - dy / L * w, q[1] + dx / L * w)); side2.append(p(q[0] + dy / L * w, q[1] - dx / L * w))
+        d.polygon(side1 + side2[::-1], fill=col)
+    dark, mid_, hi = (30, 19, 17, 235), (78, 50, 40, 235), (132, 90, 68, 215)
+    for a_, b_, c_ in [((-13, -13), (-9, -26), (6, -29)), ((-8, -14), (0, -26), (14, -24)), ((-2, -14), (8, -22), (16.5, -17)), ((-15, -14), (-15, -24), (-5, -28.5)), ((5, -15), (13, -19), (17, -9))]:
+        lock(a_, b_, c_, 3.6, dark); lock((a_[0] + .4, a_[1] - 1.6), (b_[0], b_[1] - 1.6), (c_[0] - .6, c_[1] - 1.4), 2.5, mid_)
+    for a_, b_, c_ in [((-10, -19), (-5, -27), (5, -28)), ((-3, -20), (4, -25.5), (11, -23)), ((-13, -18), (-13, -23), (-8, -26))]:
+        lock(a_, b_, c_, 1.3, hi)
+    lay = lay.filter(ImageFilter.GaussianBlur(.22 * u)); lay.putalpha(ImageChops.multiply(lay.getchannel("A"), hm)); over(lay)
     strokes([(bez((-15.8, -10 + i), (-17.5, -4 + i), (-15.6, 1 + i * .4)), (36, 22, 20, 190), .35) for i in range(3)] +
             [(bez((15.8, -10 + i), (17.5, -4 + i), (15.6, 1 + i * .4)), (36, 22, 20, 190), .35) for i in range(3)])
     # glasses: thin metal frame, soft shadow and lens glint
@@ -267,7 +269,7 @@ def _draw_boy(img, x, y, t, k=1.0, pose=None, legs=True):
         shape(img, px([(-17, -71), (17, -71), (16, -58), (3, -54), (0, -57), (-3, -54), (-16, -58)]), JEANS, 7 * u, spec=.03)
         d = ImageDraw.Draw(img)
     b = bob
-    capsules(img, [(pt(ln, -123 + b), pt(ln, -108 + b), 11.6 * u, 13.4 * u)], (196, 134, 100), warm=True)
+    capsules(img, [(pt(ln, -123 + b), pt(ln, -108 + b), 11.6 * u, 13.4 * u)], (232, 182, 148), warm=True)
     torso = [(ln - 7, -117 + b), (ln - 19, -113 + b), (ln - 26.5, -105 + b), (ln - 22, -94 + b), (ln - 17.5, -84), (ln - 18.5, -66), (ln - 9, -63), (ln, -64), (ln + 9, -63), (ln + 18.5, -66), (ln + 17.5, -84), (ln + 22, -94 + b), (ln + 26.5, -105 + b), (ln + 19, -113 + b), (ln + 7, -117 + b), (ln, -112 + b)]
     fold = lambda pts, wd, dp: (px([(ln + a_, c_) for a_, c_ in pts]), wd * u, dp)
     shape(img, px(torso), HOOD, 17 * u, spec=.045, grooves=[fold([(-18, -96), (-11, -89), (-8, -84)], 1.6, 105), fold([(18, -96), (12, -88)], 1.6, 105), fold([(-16, -73), (-7, -76), (0, -73)], 1.5, 80),
@@ -285,7 +287,7 @@ def _draw_boy(img, x, y, t, k=1.0, pose=None, legs=True):
     # head, tilted around the base of the neck
     H = _head(P, t, k); c = H.size[0] / 2
     H = H.rotate(-P["tilt"], resample=Image.BICUBIC, center=(c, c + 22 * u * Q))
-    H = H.resize((H.size[0] // Q, H.size[1] // Q), Image.LANCZOS)
+    H = H.resize((int(H.size[0] * 1.08 / Q), int(H.size[1] * 1.08 / Q)), Image.LANCZOS)
     head_px = pt(ln, -141 + b); img.alpha_composite(H, (int(head_px[0] - H.size[0] / 2), int(head_px[1] - H.size[1] / 2)))
     d = ImageDraw.Draw(img)
     hands = {}; local = {}
@@ -313,7 +315,7 @@ def _draw_boy(img, x, y, t, k=1.0, pose=None, legs=True):
             segs.append((pt(bx_, by_), pt(bx_ + L_f * math.cos(fa), by_ + L_f * math.sin(fa)), 2.8 * u, 2.3 * u))
         ta = a2 - side * math.radians(62)
         segs.append((pt(hx_ - 2 * math.cos(a2), hy_ - 2 * math.sin(a2)), pt(hx_ + 6 * math.cos(ta), hy_ + 6 * math.sin(ta)), 3.8 * u, 2.7 * u))
-        capsules(img, segs, (218, 162, 128), r=3 * u, warm=True, spec=.08,
+        capsules(img, segs, (244, 200, 168), r=3 * u, warm=True, spec=.08,
                  grooves=[([pt(hx_ - off * math.sin(a2), hy_ + off * math.cos(a2)), pt(hx_ - off * math.sin(a2) + 5 * math.cos(a2), hy_ + off * math.cos(a2) + 5 * math.sin(a2))], .55 * u, 90) for off in (-2.3, 0, 2.3)])
         d = ImageDraw.Draw(img)
         hands[key] = (X(hx_), Y(hy_), math.degrees(a2))

@@ -11,7 +11,7 @@ MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 MONOB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 F = lambda p, s: ImageFont.truetype(p, int(s * S))
 HOOKS = {}
-SKIN, HAIR, HOOD, HOOD_D = (222, 164, 122), (34, 24, 30), (96, 78, 156), (66, 52, 112)
+SKIN, HAIR, HOOD, HOOD_D = (244, 200, 168), (34, 24, 30), (96, 78, 156), (66, 52, 112)
 CYAN = (34, 211, 238)
 
 # ------------------------------------------------------------------ backgrounds / stars
@@ -206,7 +206,7 @@ def typed(img, full_layer, x0, text, font, nchars):
     wpx = int(font.getlength(text[:nchars])) + 2
     clip = full_layer.crop((0, 0, x0 + wpx, full_layer.size[1])); img.alpha_composite(clip, (0, 0)); return x0 + wpx
 
-BAYER = (np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]) / 15 - .5) * 2
+BAYER = (np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]) / 15 - .5) * 0
 
 def save_gif(frames, name, colors, dur, hold=0):
     rgb = [im.convert("RGB") for im in frames]; w, h = rgb[0].size
@@ -215,7 +215,7 @@ def save_gif(frames, name, colors, dur, hold=0):
     for i, im in enumerate(picks): sheet.paste(im, (0, h * i))
     keys = [SKIN, HAIR, HOOD, HOOD_D, CYAN, (255,255,255), (48,72,150), (250,204,21), (229,72,77), (52,211,153),
             (244,114,182), (56,189,248), (167,139,250), (245,158,11), (255,160,172), (70,46,34), (34,160,90), (220,38,38), (196,138,100), (178,112,82), (240,190,148), (46,86,148), (36,62,108), (84,120,180), (246,244,240)]
-    keys += [tuple(min(255, int(v * s)) for v in base) for base in ((96, 78, 156), (46, 86, 148), (218, 164, 130), (60, 40, 34))
+    keys += [tuple(min(255, int(v * s)) for v in base) for base in ((96, 78, 156), (46, 86, 148), (246, 202, 170), (60, 40, 34))
              for s in (.42, .54, .66, .76, .86, .96, 1.06, 1.16)]
     master = sheet.quantize(colors=256 - len(keys), method=Image.Quantize.MEDIANCUT, kmeans=2)
     master.putpalette((master.getpalette()[:(256 - len(keys)) * 3] + [c for k in keys for c in k])[:768])
@@ -225,7 +225,8 @@ def save_gif(frames, name, colors, dur, hold=0):
     out = os.path.join(ASSETS, name); pal[0].save(out, save_all=True, append_images=pal[1:], duration=ds, loop=0, optimize=True, disposal=1)
     print(name, os.path.getsize(out) // 1024, "KB,", len(frames), "frames")
 
-def finish(img, W, H): return img.convert("RGB").resize((W, H), Image.LANCZOS)
+RES = [1.5]
+def finish(img, W, H): return img.convert("RGB").resize((int(W * RES[0]), int(H * RES[0])), Image.LANCZOS)
 
 # ================================================================== SCENE 1: hero-wave
 def scene_hero():
@@ -365,6 +366,7 @@ def scene_coding():
 
 # ================================================================== SCENE 3: footer-flight
 def scene_footer():
+    RES[0] = 1
     W, H, N = 880, 280, 120
     BG = make_bg(W, H, 9); rs = [random.Random(i) for i in range(3)]
     layers = [(gen_stars(W, H, 60, 21), 1), (gen_stars(W, H, 45, 22), 2), (gen_stars(W, H, 30, 23), 3)]
