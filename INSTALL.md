@@ -10,4 +10,4 @@
    ```
 4. Open https://github.com/Coding-gurukul-8 and hard-refresh.
 
-Regenerate assets: `pip install pillow numpy`, then `python tools/gen_rocket.py` and `python tools/gen_svgs.py` (run inside `tools/`).
+Regenerate assets: `pip install pillow numpy`, then `python tools/gen_rocket.py`, `python tools/gen_svgs.py` and `python tools/gen_v2.py` (run inside `tools/`).

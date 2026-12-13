@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/rocket-static.svg">
-  <img src="assets/rocket-launch.gif" width="100%" alt="Animated cartoon rocket launching from a planet into a starry galaxy beside the text: Hey, I'm Priyanshu Kumar Gupta. Full-Stack Developer, Computer Science Undergraduate, Problem Solver.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-wave-static.png">
+  <img src="assets/hero-wave.gif" width="100%" alt="Animated space scene: a cartoon developer boy with glasses waves and says 'Hi, everyone!' while a rocket flies past, planets float by and the text 'Hey, I'm Priyanshu Kumar Gupta — Full-Stack Developer, Computer Science Undergraduate, Problem Solver' types itself out.">
 </picture>
 
 # HEY, I'M PRIYANSHU KUMAR GUPTA
@@ -19,6 +19,8 @@
 </div>
 
 <img src="assets/header-about.svg" width="100%" alt="01 — Developer identity">
+
+<img src="assets/coding-boy.gif" width="100%" alt="Animated scene: the developer typing at a laptop with a steaming mug and a plant, while a floating code window types out a JavaScript object describing name, stack and mission.">
 
 <img src="assets/terminal-illustration.svg" width="100%" alt="Terminal window: Initializing developer profile, Loading engineering mindset, Exploring new technologies, Building something meaningful.">
 
@@ -142,7 +144,7 @@ Everything else in my public profile, listed as it really is:
 <a href="https://priyanshu-kumar-gupta.vercel.app"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Visit-22d3ee?style=for-the-badge&logo=vercel&logoColor=0a0e2c"></a>
 <a href="https://github.com/Coding-gurukul-8"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Coding--gurukul--8-181717?style=for-the-badge&logo=github&logoColor=white"></a>
 
-<img src="assets/footer-illustration.svg" width="100%" alt="A space station and a small rocket travelling into space. Always learning. Always building. Always exploring.">
+<img src="assets/footer-flight.gif" width="100%" alt="Animated footer: a rocket flies through space past planets while the developer waves goodbye from a small planet. Always learning. Always building. Always exploring.">
 
 **Always learning. Always building. Always exploring.**
 
