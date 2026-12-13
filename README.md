@@ -1,340 +1,149 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,35:0f172a,70:1d4ed8,100:06b6d4&height=220&section=header&text=Priyanshu%20Kumar%20Gupta&fontSize=44&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full-Stack%20Engineering%20%E2%80%A2%20AI%2FML%20%E2%80%A2%20Applied%20Systems&descSize=18&descAlignY=62&descAlign=50" width="100%" />
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/rocket-static.svg">
+  <img src="assets/rocket-launch.gif" width="100%" alt="Animated cartoon rocket launching from a planet into a starry galaxy beside the text: Hey, I'm Priyanshu Kumar Gupta. Full-Stack Developer, Computer Science Undergraduate, Problem Solver.">
+</picture>
 
-<a href="https://github.com/Coding-gurukul-8">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=19&duration=2800&pause=1000&color=38BDF8&center=true&vCenter=true&width=850&height=48&lines=Building+practical+systems+across+the+full+stack;Next.js+%2B+React+%2B+TypeScript+%2B+Express;TensorFlow+%2F+Keras+for+image-based+AI;PostgreSQL+%2B+Supabase+%2B+Redis+%2B+Realtime" alt="Engineering focus typing animation" />
-</a>
+# HEY, I'M PRIYANSHU KUMAR GUPTA
 
-<br/>
+**Full-Stack Developer | Computer Science Undergraduate | Problem Solver**
 
-[![GitHub](https://img.shields.io/badge/GitHub-Coding--gurukul--8-020617?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Coding-gurukul-8)
-[![Repositories](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FCoding-gurukul-8&query=%24.public_repos&label=Public%20Repos&style=for-the-badge&logo=github&logoColor=white&labelColor=020617&color=2563eb)](https://github.com/Coding-gurukul-8?tab=repositories)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Live-2563eb?style=for-the-badge&logo=vercel&logoColor=white)](https://priyanshu-kumar-gupta.vercel.app)
-[![Stationery World](https://img.shields.io/badge/Stationery%20World-Live-0f766e?style=for-the-badge&logo=vercel&logoColor=white)](https://stationery-world.vercel.app)
+*Building ideas into digital experiences.*
 
-</div>
+<a href="https://priyanshu-kumar-gupta.vercel.app"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-priyanshu--kumar--gupta.vercel.app-22d3ee?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0a0e2c"></a>
+<a href="https://www.linkedin.com/in/priyanshu-kumar-gupta-8089691a0"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-a78bfa?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0a0e2c"></a>
 
----
-
-<div align="center">
-
-```text
-┌──────────────────────────────────────────────────────────────────────────┐
-│  OPERATOR       : Priyanshu Kumar Gupta                                  │
-│  PRIMARY DOMAIN : Full-Stack Web Systems + AI/ML Applications            │
-│  SYSTEM LAYER   : Interface  →  API  →  Auth  →  Data  →  Realtime       │
-│  ACTIVE STACK   : Next.js / React / TypeScript / Node / Python           │
-│  DATA LAYER     : PostgreSQL / Supabase / Prisma / Redis                 │
-│  DELIVERY       : GitHub / Vercel / Environment-based Configuration      │
-│  DIRECTIVE      : Build practical systems and verify before shipping     │
-└──────────────────────────────────────────────────────────────────────────┘
-```
+<img src="assets/mission-divider.svg" width="100%" alt="">
 
 </div>
 
-## Engineering Profile
+<img src="assets/header-about.svg" width="100%" alt="01 — Developer identity">
 
-I design and build web products across the complete application lifecycle:
-**product interface → typed API → database → authentication → real-time updates → deployment**.
+<img src="assets/terminal-illustration.svg" width="100%" alt="Terminal window: Initializing developer profile, Loading engineering mindset, Exploring new technologies, Building something meaningful.">
 
-My public work demonstrates experience with monorepo architecture, role-based systems,
-PostgreSQL/Supabase data models, Redis-backed state, React and Next.js interfaces,
-and collaborative TensorFlow/Keras machine-learning workflows.
+- B.Tech in **Computer Science and Engineering** (graduating **2027**)
+- Interested in **full-stack development** — working with Java, JavaScript, React, Next.js and Node.js
+- Drawn to **scalable backend systems and database architecture**
+- Practising **Data Structures and Algorithms**
+- Building practical projects that solve real problems, and learning new engineering concepts along the way
 
-> This profile contains only capabilities and technologies verified in repository source or documentation.
+<img src="assets/header-stack.svg" width="100%" alt="02 — Technology universe">
 
----
-
-## Featured Engineering Systems
+<img src="assets/hero-illustration.svg" width="100%" alt="Orbit map of my technology universe: Languages, Frontend, Backend, Databases, Tools and Core CS.">
 
 <table>
-<tr>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/Coding-gurukul-8/DineLuxe">DineLuxe / RestaurantOS</a>
-
-<a href="https://github.com/Coding-gurukul-8/DineLuxe">
-  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/DineLuxe" width="100%" alt="DineLuxe repository preview"/>
-</a>
-
-**A multi-role restaurant operating platform**
-
-A monorepo that coordinates customer discovery, reservations, queues, dine-in ordering,
-kitchen operations, payments, delivery, inventory, staff, reporting, loyalty,
-support, and platform administration.
-
-```text
-Next.js / React 19
-        |
-        v
-Express + Zod + JWT/RBAC
-        |
-        +--> Supabase / PostgreSQL
-        +--> Redis
-        +--> Socket.IO
-        +--> External integrations
-```
-
-**Core stack**
-
-`Next.js 15` `React 19` `TypeScript` `Express` `Supabase` `PostgreSQL`
-`Prisma` `Redis` `Socket.IO` `Zod` `TanStack Query` `Zustand`
-
-[Repository](https://github.com/Coding-gurukul-8/DineLuxe)
-![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/DineLuxe?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
-![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/DineLuxe?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/Coding-gurukul-8/Stationery_World">Stationery World</a>
-
-<a href="https://github.com/Coding-gurukul-8/Stationery_World">
-  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/Stationery_World" width="100%" alt="Stationery World repository preview"/>
-</a>
-
-**Full-stack stationery e-commerce system**
-
-A product catalog and commerce application with a React/Vite interface and an
-Express API. The repository includes separate frontend and backend workspaces,
-Prisma/PostgreSQL data access, authentication utilities, and deployment setup.
-
-```text
-React / Vite
-     |
-     v
-Express REST API
-     |
-     v
-Prisma + PostgreSQL
-```
-
-**Core stack**
-
-`React 19` `Vite` `React Router` `Recharts` `Node.js`
-`Express` `Prisma` `PostgreSQL` `Supabase` `JWT`
-
-[Repository](https://github.com/Coding-gurukul-8/Stationery_World)
-· [Live deployment](https://stationery-world.vercel.app)
-![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/Stationery_World?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
-![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/Stationery_World?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/Coding-gurukul-8/crop-disease-detection">Crop Disease Detection</a>
-
-<a href="https://github.com/Coding-gurukul-8/crop-disease-detection">
-  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/crop-disease-detection" width="100%" alt="Crop Disease Detection repository preview"/>
-</a>
-
-**Collaborative AI/ML project**
-
-An image-based leaf disease detection system that combines TensorFlow/Keras model
-work, a FastAPI service, PostgreSQL persistence, and a React/TypeScript interface.
-The repository credits multiple collaborators.
-
-**Core stack**
-
-`TensorFlow` `Keras` `Python` `FastAPI` `PostgreSQL`
-`React` `TypeScript`
-
-[Repository](https://github.com/Coding-gurukul-8/crop-disease-detection)
-![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/crop-disease-detection?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
-![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/crop-disease-detection?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta">Animated Developer Portfolio</a>
-
-<a href="https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta">
-  <img src="https://opengraph.githubassets.com/1/Coding-gurukul-8/priyanshu-kumar-gupta" width="100%" alt="Portfolio repository preview"/>
-</a>
-
-**Interactive personal portfolio**
-
-A Next.js portfolio featuring multiple visual themes, an animated interface,
-a mini-game, and a no-login visual editor for profile and project content.
-
-**Core stack**
-
-`Next.js 16` `React 19` `TypeScript` `Tailwind CSS`
-`Framer Motion` `Lucide`
-
-[Repository](https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta)
-· [Live deployment](https://priyanshu-kumar-gupta.vercel.app)
-![Stars](https://img.shields.io/github/stars/Coding-gurukul-8/priyanshu-kumar-gupta?style=flat-square&label=stars&color=38bdf8&labelColor=020617)
-![Last commit](https://img.shields.io/github/last-commit/Coding-gurukul-8/priyanshu-kumar-gupta?style=flat-square&label=updated&color=38bdf8&labelColor=020617)
-
-</td>
-</tr>
+<tr><td width="170"><b>Languages</b></td><td>
+<img src="https://skillicons.dev/icons?i=java,js,ts,py&theme=dark" height="44" alt="Java, JavaScript, TypeScript, Python">
+<img src="https://img.shields.io/badge/SQL-0a0e2c?style=for-the-badge&logo=sqlite&logoColor=22d3ee" height="32" alt="SQL">
+</td></tr>
+<tr><td><b>Frontend</b></td><td>
+<img src="https://skillicons.dev/icons?i=react,nextjs,html,css,tailwind&theme=dark" height="44" alt="React, Next.js, HTML5, CSS3, Tailwind CSS">
+</td></tr>
+<tr><td><b>Backend</b></td><td>
+<img src="https://skillicons.dev/icons?i=nodejs,express&theme=dark" height="44" alt="Node.js, Express.js">
+<img src="https://img.shields.io/badge/REST_APIs-0a0e2c?style=for-the-badge&logo=postman&logoColor=a78bfa" height="32" alt="REST APIs">
+</td></tr>
+<tr><td><b>Databases</b></td><td>
+<img src="https://skillicons.dev/icons?i=postgres,mysql,mongodb,supabase&theme=dark" height="44" alt="PostgreSQL, MySQL, MongoDB, Supabase">
+</td></tr>
+<tr><td><b>Tools &amp; Platforms</b></td><td>
+<img src="https://skillicons.dev/icons?i=git,github,prisma,redis,postman,vscode&theme=dark" height="44" alt="Git, GitHub, Prisma, Redis, Postman, VS Code">
+<img src="https://img.shields.io/badge/Socket.IO-0a0e2c?style=for-the-badge&logo=socketdotio&logoColor=white" height="32" alt="Socket.IO">
+</td></tr>
+<tr><td><b>Core CS</b></td><td>
+Data Structures &amp; Algorithms · Object-Oriented Programming · DBMS · Operating Systems · Computer Networks
+</td></tr>
 </table>
 
----
+<sub>This is the stack I use or am studying; it is a list of tools, not a claim of expertise levels. What I have actually built with them is shown below.</sub>
 
-## System Architecture Patterns
+<img src="assets/header-missions.svg" width="100%" alt="03 — Mission control: projects built">
 
-```mermaid
-flowchart LR
-    A[React / Next.js Interface] --> B[Typed API Client]
-    B --> C[Express / FastAPI]
-    C --> D{Authorization}
-    D --> E[JWT / Role Middleware]
-    D --> F[Zod / Request Validation]
-    E --> G[Service Layer]
-    F --> G
-    G --> H[(PostgreSQL / Supabase)]
-    G --> I[(Redis Cache / State)]
-    G --> J[Socket.IO / Realtime]
-    G --> K[TensorFlow / Keras]
-```
+<sub>**How to read the status chips.** &nbsp;`VERIFIED` — checked against the public repository. &nbsp;`DEVELOPER-SUPPLIED` — described by me; the source code is not published on my public profile, so there is no link. &nbsp;`PLANNED` — designed but not built yet.</sub>
 
-<details>
-<summary><b>Architecture principles used across projects</b></summary>
+### Featured engineering projects
 
-| Principle | Implementation direction |
-|---|---|
-| Separation of concerns | UI, API, middleware, services, persistence, and integrations remain distinct |
-| Typed contracts | TypeScript and Zod or typed frontend/API boundaries |
-| Defense in depth | Authentication, authorization, validation, and environment configuration |
-| Stateful consistency | PostgreSQL transactions, Prisma/Supabase schemas, and explicit tenant context |
-| Live coordination | Redis-backed state and Socket.IO event delivery where applicable |
-| Honest delivery | Optional integrations and incomplete areas are documented instead of claimed |
+<img src="assets/mission-01-stationery-world.svg" width="100%" alt="Mission 01: Stationery World — educational stationery e-commerce platform. Developer-supplied, source not public.">
 
-</details>
+An educational stationery e-commerce platform with separate customer and admin workflows.
+**Features:** role-based authentication · product management · shopping cart and wishlist · checkout and order management · bargaining workflow with admin-controlled pricing · stock management.
+**Source:** not published publicly.
 
----
+<img src="assets/mission-02-dineluxe.svg" width="100%" alt="Mission 02: DineLuxe / RestaurantOS — multi-tenant real-time restaurant operating system. Developer-supplied, in development.">
 
-## Engineering Capabilities
+A restaurant operating system designed to coordinate multiple operational workflows across many restaurants (multi-tenant). Co-built with a collaborator and still in active development.
+**Features:** multi-role architecture (ten user roles) · restaurant booking workflows · order management · real-time communication (Socket.IO) · coordinated restaurant operations.
+**Source:** not published publicly.
 
-| Domain | Implementation evidence |
-|---|---|
-| Full-stack web apps | React, Next.js, Node.js, Express, REST APIs |
-| Database architecture | PostgreSQL, Supabase, Prisma, schema and migration files |
-| Authentication and authorization | JWTs, role-based middleware, tenant boundaries |
-| Real-time systems | Socket.IO events and branch/user rooms |
-| Caching and background state | Redis, in-memory fallback, jobs and scheduling |
-| AI/ML application development | TensorFlow/Keras, image preprocessing, model training, API serving |
-| Frontend systems | TypeScript, Tailwind, TanStack Query, Zustand, React Router |
-| Deployment | Vite/Next.js builds, Vercel configuration, environment setup |
+<img src="assets/mission-03-ipl-victory-predictor.svg" width="100%" alt="Mission 03: IPL Victory Predictor — machine-learning win-probability app. Developer-supplied, source not public.">
 
----
+A machine-learning application that estimates IPL match victory probability.
+**Features:** second-innings prediction · nine input features · match-situation analysis · win probabilities for both teams.
+**Source:** not published publicly.
 
-## Technology Stack
+<img src="assets/mission-04-crop-disease-detection.svg" width="100%" alt="Mission 04: Crop Disease Detection — collaborative AI/ML project. Verified against the public repository.">
 
-<div align="center">
+An AI/ML system that detects crop diseases from leaf images and is meant to provide prevention and management guidance. A **team project** (four contributors) — my work sits alongside teammates' commits.
+**In the repository:** `ml/` (dataset scripts, preprocessing, a baseline CNN training pipeline with TensorBoard callbacks and a saved baseline model) · `backend/` (FastAPI app, Alembic migrations, tests) · `frontend/` (React + TypeScript) · `docs/` (architecture, API, database schema, security, testing).
+**Status:** work in progress — I make no accuracy claims.
+**Source:** [Coding-gurukul-8/crop-disease-detection](https://github.com/Coding-gurukul-8/crop-disease-detection)
+<br><sub>An earlier frontend-only prototype ([`crop-disease-detection-prototype`](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype)) belongs to this same project and is not counted as a separate one.</sub>
 
-### Languages
+<img src="assets/mission-05-edukul.svg" width="100%" alt="Mission 05: Edukul — digital educational library. Planned, blueprint stage.">
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![HTML](https://img.shields.io/badge/HTML-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white)
+A digital educational library meant to make academic resources accessible.
+**Planned scope:** digital library of educational resources · academic resource management · structured learning resources · private document access.
+**Status:** designed and planned; not built yet. **Source:** none yet.
 
-### Application and Frameworks
+<img src="assets/mission-divider.svg" width="100%" alt="">
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+<img src="assets/header-more.svg" width="100%" alt="04 — More experiments and repositories">
 
-### Data, ML and Infrastructure
+Everything else in my public profile, listed as it really is:
 
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=black)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![Keras](https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-
-</div>
-
----
-
-## GitHub Analytics
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=Coding-gurukul-8&show_icons=true&include_all_commits=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=020617" height="170" alt="GitHub statistics"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Coding-gurukul-8&layout=compact&theme=tokyonight&hide_border=true&bg_color=020617&langs_count=8" height="170" alt="Top languages"/>
-
-<br/>
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=Coding-gurukul-8&theme=tokyonight&hide_border=true&background=020617" height="170" alt="GitHub contribution streak"/>
-
-</div>
-
----
-
-## Repository Map
-
-| Repository | Classification | Technical status |
+| Repository | What it is | Type |
 |---|---|---|
-| [DineLuxe](https://github.com/Coding-gurukul-8/DineLuxe) | Featured original project | Verified monorepo with documented implementation areas |
-| [Stationery_World](https://github.com/Coding-gurukul-8/Stationery_World) | Featured original project | Verified React + Node/Express application |
-| [crop-disease-detection](https://github.com/Coding-gurukul-8/crop-disease-detection) | Collaborative AI/ML project | Verified TensorFlow/Keras, FastAPI, PostgreSQL, React, TypeScript |
-| [priyanshu-kumar-gupta](https://github.com/Coding-gurukul-8/priyanshu-kumar-gupta) | Featured portfolio project | Verified Next.js portfolio and visual editor |
-| [Online_VLMS](https://github.com/Coding-gurukul-8/Online_VLMS) | Forked project | Inherited from [jeetshaw04/Online-Movie-Order](https://github.com/jeetshaw04/Online-Movie-Order); original authorship is not claimed |
-| [crop-disease-detection-prototype](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype) | Prototype / experiment | Frontend experiment; not counted as a separate major product |
-| [PKG_Demo](https://github.com/Coding-gurukul-8/PKG_Demo) | Early experiment | HTML first-trial repository |
-| [Priyanshu_Gupta_](https://github.com/Coding-gurukul-8/Priyanshu_Gupta_) | Empty repository | No source currently available |
-| [Coding-gurukul-8](https://github.com/Coding-gurukul-8/Coding-gurukul-8) | Profile repository | GitHub profile README |
+| [`crop-disease-detection-prototype`](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype) | Frontend prototype (Vite + React + TypeScript + Tailwind) for the crop disease project above | Prototype of Mission 04 |
+| [`Online_VLMS`](https://github.com/Coding-gurukul-8/Online_VLMS) | Movie-ordering web portal. **Fork** of [jeetshaw04/Online-Movie-Order](https://github.com/jeetshaw04/Online-Movie-Order); all commits in it are by the original author. I have not contributed code to it, so it is kept for study only. | Fork |
+| [`PKG_Demo`](https://github.com/Coding-gurukul-8/PKG_Demo) | First trial repository — a single HTML page (July 2025) | Early experiment |
+| `Priyanshu_Gupta_` | Created in 2023 for a coding-tutorials idea; currently empty | Empty |
 
----
-
-## More Experiments
-
-<details>
-<summary><b>Online_VLMS — forked movie-ordering project</b></summary>
-
-This repository is a fork of
-[jeetshaw04/Online-Movie-Order](https://github.com/jeetshaw04/Online-Movie-Order).
-The inherited README credits Jeet Shaw and describes stock updates, movie updates,
-reviews, movie statistics, ordering, cart, administrator, and checkout pages.
-Any personal contribution should be verified through commit history before
-attribution.
-
-[View repository](https://github.com/Coding-gurukul-8/Online_VLMS)
-
-</details>
-
-<details>
-<summary><b>Crop disease prototype</b></summary>
-
-[crop-disease-detection-prototype](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype)
-contains a Vite/React frontend prototype and is not treated as a separate major
-crop-disease product.
-
-</details>
-
-<details>
-<summary><b>PKG_Demo and empty repositories</b></summary>
-
-- [PKG_Demo](https://github.com/Coding-gurukul-8/PKG_Demo) is an early HTML trial repository.
-- [Priyanshu_Gupta_](https://github.com/Coding-gurukul-8/Priyanshu_Gupta_) is currently empty.
-
-</details>
-
----
-
-## Verification Notes
-
-- Public repositories for **IPL Victory Predictor** and **Edukul** were not found under this account and are not represented as completed projects.
-- DineLuxe source documentation identifies both implemented areas and incomplete integrations or inconsistencies; this README does not claim that every optional integration is production-complete.
-- Repository discovery, README content, source structure, package manifests, fork status, and language metadata were used to classify the account.
+<img src="assets/header-stats.svg" width="100%" alt="05 — Mission statistics">
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:020617,50:1d4ed8,100:06b6d4&height=120&section=footer" width="100%" />
+<a href="https://github.com/Coding-gurukul-8"><img height="170" alt="GitHub profile statistics for Coding-gurukul-8" src="https://github-readme-stats.vercel.app/api?username=Coding-gurukul-8&show_icons=true&hide_border=true&bg_color=0a0e2c&title_color=22d3ee&text_color=cbd5e1&icon_color=a78bfa&ring_color=22d3ee&border_radius=14"></a>
+<a href="https://github.com/Coding-gurukul-8?tab=repositories"><img height="170" alt="Most used programming languages across public repositories" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Coding-gurukul-8&layout=compact&langs_count=6&hide_border=true&bg_color=0a0e2c&title_color=22d3ee&text_color=cbd5e1&border_radius=14"></a>
+
+<a href="https://github.com/Coding-gurukul-8"><img width="100%" alt="GitHub contribution streak for Coding-gurukul-8" src="https://streak-stats.demolab.com?user=Coding-gurukul-8&hide_border=true&background=0a0e2c&ring=22d3ee&fire=a78bfa&currStreakLabel=22d3ee&sideLabels=cbd5e1&currStreakNum=ffffff&sideNums=ffffff&dates=94a3b8&border=1e2a5a"></a>
+
+<sub>Live data from GitHub, public activity only — private projects are not counted. If a card is blank, the free stats service is rate-limited; <a href="https://github.com/Coding-gurukul-8">see my profile directly</a>.</sub>
+
+</div>
+
+<img src="assets/header-journey.svg" width="100%" alt="06 — My journey through code">
+
+<img src="assets/space-background.svg" width="100%" alt="Constellation: every contribution is another star in my developer universe.">
+
+<a href="https://github.com/Coding-gurukul-8"><img width="100%" alt="Contribution activity graph for Coding-gurukul-8" src="https://github-readme-activity-graph.vercel.app/graph?username=Coding-gurukul-8&bg_color=0a0e2c&color=22d3ee&line=a78bfa&point=ffffff&area=true&area_color=7c3aed&hide_border=true&custom_title=Contributions%20across%20the%20galaxy"></a>
+
+<img src="assets/header-next.svg" width="100%" alt="07 — Next destinations">
+
+<img src="assets/next-destinations.svg" width="100%" alt="Roadmap of learning goals in progress: Advanced Java, Data Structures and Algorithms, Dynamic Programming, Backend Architecture, System Design, Scalable Applications, Machine Learning Fundamentals.">
+
+<sub>These are things I am **still learning**, not skills I claim to have completed.</sub>
+
+<img src="assets/header-contact.svg" width="100%" alt="08 — Let's build something">
+
+<div align="center">
+
+<a href="https://www.linkedin.com/in/priyanshu-kumar-gupta-8089691a0"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Priyanshu_Kumar_Gupta-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+<a href="https://priyanshu-kumar-gupta.vercel.app"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-Visit-22d3ee?style=for-the-badge&logo=vercel&logoColor=0a0e2c"></a>
+<a href="https://github.com/Coding-gurukul-8"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-Coding--gurukul--8-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+
+<img src="assets/footer-illustration.svg" width="100%" alt="A space station and a small rocket travelling into space. Always learning. Always building. Always exploring.">
+
+**Always learning. Always building. Always exploring.**
 
 </div>
