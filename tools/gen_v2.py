@@ -11,7 +11,7 @@ MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 MONOB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 F = lambda p, s: ImageFont.truetype(p, int(s * S))
 HOOKS = {}
-SKIN, HAIR, HOOD, HOOD_D = (247, 194, 150), (38, 26, 66), (124, 58, 237), (91, 33, 182)
+SKIN, HAIR, HOOD, HOOD_D = (222, 164, 122), (34, 24, 30), (96, 78, 156), (66, 52, 112)
 CYAN = (34, 211, 238)
 
 # ------------------------------------------------------------------ backgrounds / stars
@@ -213,10 +213,10 @@ def save_gif(frames, name, colors, dur, hold=0):
     picks = rgb[::max(1, len(rgb) // 12)]
     sheet = Image.new("RGB", (w, h * len(picks)))
     for i, im in enumerate(picks): sheet.paste(im, (0, h * i))
-    master = sheet.quantize(colors=232, method=Image.Quantize.MEDIANCUT, kmeans=2)
+    master = sheet.quantize(colors=225, method=Image.Quantize.MEDIANCUT, kmeans=2)
     keys = [SKIN, HAIR, HOOD, HOOD_D, CYAN, (255,255,255), (48,72,150), (250,204,21), (229,72,77), (52,211,153),
-            (244,114,182), (56,189,248), (167,139,250), (245,158,11), (255,160,172), (70,46,34), (34,160,90), (220,38,38)]
-    master.putpalette((master.getpalette()[:232 * 3] + [c for k in keys for c in k])[:768])
+            (244,114,182), (56,189,248), (167,139,250), (245,158,11), (255,160,172), (70,46,34), (34,160,90), (220,38,38), (196,138,100), (178,112,82), (240,190,148), (46,86,148), (36,62,108), (84,120,180), (246,244,240)]
+    master.putpalette((master.getpalette()[:225 * 3] + [c for k in keys for c in k])[:768])
     off = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w, None]
     pal = [Image.fromarray(np.clip(np.asarray(im) + off, 0, 255).astype("uint8")).quantize(palette=master, dither=Image.Dither.NONE) for im in rgb]
     ds = [dur] * len(frames); ds[-1] += hold
@@ -279,6 +279,8 @@ def scene_hero():
             q = min(1, (f - 6) / 7); pulse = (1 + 2.7 * (q - 1) ** 3 + 1.7 * (q - 1) ** 2) * .5 + .5; bubble(img, 592, 92, "Hi, everyone!", 17, pulse)
         # typed text
         draw_hey = typed(img, hey, x0, "> HEY, I'M", f_hey, int((f - 2) * 1.6))
+        n_ = max(0, int((f - 9) * 1.1))
+        for q in range(6, 0, -1): ImageDraw.Draw(img).text((x0 + q * S, 136 * S + q * S), "PRIYANSHU KUMAR GUPTA"[:n_], font=f_title, fill=(62, 34, 130, 255))
         end = typed(img, title, x0, "PRIYANSHU KUMAR GUPTA", f_title, int((f - 9) * 1.1))
         if 9 <= f <= 40 and (f // 3) % 2 == 0 and end:
             ImageDraw.Draw(img).rectangle([end + 4 * S, 140 * S, end + 12 * S, 184 * S], fill=CYAN + (255,))

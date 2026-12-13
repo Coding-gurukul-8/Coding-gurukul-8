@@ -19,3 +19,5 @@ python tools/build_readme.py      # rebuilds README.md from README.template.md
 python tools/gen_v3.py banners    # redraws the banners; a linked project gets an "OPEN REPOSITORY" button
 ```
 Leave a value empty and that banner stays unlinked. Only `crop` is linked now, because it is the only project with a public repository.
+
+Regenerating the character needs: pip install pillow numpy scipy

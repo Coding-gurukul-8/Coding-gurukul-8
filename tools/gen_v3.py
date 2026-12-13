@@ -29,6 +29,10 @@ def banner_base(W, H, accent, seed):
     r = random.Random(seed); d = ImageDraw.Draw(img)
     for _ in range(50):
         x, y, rr = r.uniform(470, W - 6), r.uniform(6, H - 6), r.choice([.6, .8, 1.1, 1.4]); d.ellipse([(x - rr) * S, (y - rr) * S, (x + rr) * S, (y + rr) * S], fill=(255, 255, 255, int(r.uniform(90, 200))))
+    fl = Image.new("RGBA", img.size, (0, 0, 0, 0)); fd = ImageDraw.Draw(fl)
+    for q in range(-8, 9): fd.line([(690 + q * 16) * S, 132 * S, (690 + q * 58) * S, H * S], fill=accent + (60,), width=S)
+    for y in (134, 142, 153, 167, 184): fd.line([470 * S, y * S, W * S, y * S], fill=accent + (int(20 + (y - 130)),), width=S)
+    img.alpha_composite(fl); d = ImageDraw.Draw(img)
     d.rectangle([0, 0, w - 1, h - 1], outline=accent + (130,), width=2 * S)
     for (cx, cy, sx, sy) in [(0, 0, 1, 1), (W, 0, -1, 1), (0, H, 1, -1), (W, H, -1, -1)]:
         d.line([cx * S, (cy + sy * 22) * S, cx * S, cy * S, (cx + sx * 22) * S, cy * S], fill=accent + (255,), width=4 * S)
@@ -37,6 +41,7 @@ def banner_base(W, H, accent, seed):
 def banner_text(img, num, title, tagline, status, stack, accent, link_key):
     d = ImageDraw.Draw(img); st, scol = STATUS[status]
     d.text((34 * S, 26 * S), f"MISSION {num}", font=F(MONO, 12), fill=accent + (255,), anchor="lm")
+    for q in range(5, 0, -1): d.text(((34 + q * .7) * S, (62 + q * .7) * S), title, font=F(BOLD, 28), fill=tuple(int(v * .42) for v in accent) + (255,), anchor="lm")
     d.text((34 * S, 62 * S), title, font=F(BOLD, 28), fill=(248, 250, 252, 255), anchor="lm")
     d.text((34 * S, 90 * S), tagline, font=F(SANS, 13.5), fill=(203, 213, 225, 255), anchor="lm")
     cf = F(MONOB, 10.5); cw = cf.getlength(st) / S + 24
