@@ -10,6 +10,7 @@ SANS = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 MONOB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
 F = lambda p, s: ImageFont.truetype(p, int(s * S))
+HOOKS = {}
 SKIN, HAIR, HOOD, HOOD_D = (247, 194, 150), (38, 26, 66), (124, 58, 237), (91, 33, 182)
 CYAN = (34, 211, 238)
 
@@ -259,7 +260,7 @@ def scene_hero():
         smoke[:] = [p for p in smoke if p[5] < 34]
         img = Image.alpha_composite(img, sm.filter(ImageFilter.GaussianBlur(4 * S)))
         # boy + bubble
-        boy(img, 700, 334, f, k=1.0, mode="wave")
+        (HOOKS["hero"](img, f) if "hero" in HOOKS else boy(img, 700, 334, f, k=1.0, mode="wave"))
         if f >= 6:
             pulse = 1 + .035 * math.sin(f * .45); bubble(img, 592, 92, "Hi, everyone!", 17, pulse)
         # typed text
@@ -364,7 +365,7 @@ def scene_footer():
         if -140 < bx < W + 140:
             g = Image.new("RGBA", img.size, (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
             gd.ellipse([(bx - 120) * S, 214 * S, (bx + 120) * S, 454 * S], fill=(22, 14, 58, 255), outline=(103, 232, 249, 190), width=3 * S); img.alpha_composite(g)
-            boy(img, bx, 220, f, k=.6, mode="wave")
+            (HOOKS["footer"](img, bx, 220, f) if "footer" in HOOKS else boy(img, bx, 220, f, k=.6, mode="wave"))
             if bx < 700: bubble(img, bx - 58, 104, "See you in orbit!", 13, 1 + .03 * math.sin(f * .4))
         # rocket (heading right), parked horizontally with bob
         ry = 120 + 7 * math.sin(f * .13); rx = 420

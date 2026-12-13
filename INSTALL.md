@@ -11,3 +11,11 @@
 4. Open https://github.com/Coding-gurukul-8 and hard-refresh.
 
 Regenerate assets: `pip install pillow numpy`, then `python tools/gen_rocket.py`, `python tools/gen_svgs.py` and `python tools/gen_v2.py` (run inside `tools/`).
+
+## Making a project banner clickable
+Edit `links.json` and put the real URL in `repo` (and/or `demo`) for a project, then:
+```bash
+python tools/build_readme.py      # rebuilds README.md from README.template.md
+python tools/gen_v3.py banners    # redraws the banners; a linked project gets an "OPEN REPOSITORY" button
+```
+Leave a value empty and that banner stays unlinked. Only `crop` is linked now, because it is the only project with a public repository.

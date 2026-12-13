@@ -1,0 +1,7 @@
+{
+  "stationery-world": { "repo": "", "demo": "" },
+  "dineluxe":         { "repo": "", "demo": "" },
+  "ipl":              { "repo": "", "demo": "" },
+  "crop":             { "repo": "https://github.com/Coding-gurukul-8/crop-disease-detection", "demo": "" },
+  "edukul":           { "repo": "", "demo": "" }
+}

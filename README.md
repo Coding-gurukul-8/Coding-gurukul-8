@@ -66,25 +66,25 @@ Data Structures &amp; Algorithms · Object-Oriented Programming · DBMS · Opera
 
 ### Featured engineering projects
 
-<img src="assets/mission-01-stationery-world.svg" width="100%" alt="Mission 01: Stationery World — educational stationery e-commerce platform. Developer-supplied, source not public.">
+<img src="assets/mission-01-stationery-world.gif" width="100%" alt="Mission 01: Stationery World — animated banner of the developer pushing a shopping cart as stationery drops in. Developer-supplied, source not public.">
 
 An educational stationery e-commerce platform with separate customer and admin workflows.
 **Features:** role-based authentication · product management · shopping cart and wishlist · checkout and order management · bargaining workflow with admin-controlled pricing · stock management.
 **Source:** not published publicly.
 
-<img src="assets/mission-02-dineluxe.svg" width="100%" alt="Mission 02: DineLuxe / RestaurantOS — multi-tenant real-time restaurant operating system. Developer-supplied, in development.">
+<img src="assets/mission-02-dineluxe.gif" width="100%" alt="Mission 02: DineLuxe / RestaurantOS — animated banner of the developer serving a cloche as order tickets flow from table to kitchen. Developer-supplied, in development.">
 
 A restaurant operating system designed to coordinate multiple operational workflows across many restaurants (multi-tenant). Co-built with a collaborator and still in active development.
 **Features:** multi-role architecture (ten user roles) · restaurant booking workflows · order management · real-time communication (Socket.IO) · coordinated restaurant operations.
 **Source:** not published publicly.
 
-<img src="assets/mission-03-ipl-victory-predictor.svg" width="100%" alt="Mission 03: IPL Victory Predictor — machine-learning win-probability app. Developer-supplied, source not public.">
+<img src="assets/mission-03-ipl-victory-predictor.gif" width="100%" alt="Mission 03: IPL Victory Predictor — animated banner of the developer hitting a cricket ball beside a win-probability meter. Developer-supplied, source not public.">
 
 A machine-learning application that estimates IPL match victory probability.
 **Features:** second-innings prediction · nine input features · match-situation analysis · win probabilities for both teams.
 **Source:** not published publicly.
 
-<img src="assets/mission-04-crop-disease-detection.svg" width="100%" alt="Mission 04: Crop Disease Detection — collaborative AI/ML project. Verified against the public repository.">
+<a href="https://github.com/Coding-gurukul-8/crop-disease-detection"><img src="assets/mission-04-crop-disease-detection.gif" width="100%" alt="Mission 04: Crop Disease Detection — animated banner of the developer scanning a leaf with a magnifier. Click to open the public repository."></a>
 
 An AI/ML system that detects crop diseases from leaf images and is meant to provide prevention and management guidance. A **team project** (four contributors) — my work sits alongside teammates' commits.
 **In the repository:** `ml/` (dataset scripts, preprocessing, a baseline CNN training pipeline with TensorBoard callbacks and a saved baseline model) · `backend/` (FastAPI app, Alembic migrations, tests) · `frontend/` (React + TypeScript) · `docs/` (architecture, API, database schema, security, testing).
@@ -92,7 +92,7 @@ An AI/ML system that detects crop diseases from leaf images and is meant to prov
 **Source:** [Coding-gurukul-8/crop-disease-detection](https://github.com/Coding-gurukul-8/crop-disease-detection)
 <br><sub>An earlier frontend-only prototype ([`crop-disease-detection-prototype`](https://github.com/Coding-gurukul-8/crop-disease-detection-prototype)) belongs to this same project and is not counted as a separate one.</sub>
 
-<img src="assets/mission-05-edukul.svg" width="100%" alt="Mission 05: Edukul — digital educational library. Planned, blueprint stage.">
+<img src="assets/mission-05-edukul.gif" width="100%" alt="Mission 05: Edukul — animated banner of the developer reading a book with books orbiting. Planned, blueprint stage.">
 
 A digital educational library meant to make academic resources accessible.
 **Planned scope:** digital library of educational resources · academic resource management · structured learning resources · private document access.
