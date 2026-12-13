@@ -1,3 +1,5 @@
+<p align="center"><a href="THEME-ECLIPSE.md"><img src="assets/btn-eclipse.svg" alt="Switch to Crimson Eclipse theme"></a></p>
+
 <div align="center">
 
 <picture>
