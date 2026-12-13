@@ -21,7 +21,7 @@ def _fabric(c, ox, oy):
     px = np.array(c).astype(float)
     ys = (np.arange(px.shape[0]) - oy) % 256; xs = (np.arange(px.shape[1]) - ox) % 256
     cloth = (px[..., 2] > px[..., 0] + 22) & (px[..., 2] < 225)
-    px[..., :3] += (_weave[np.ix_(ys, xs)] * cloth)[..., None]
+    px[..., :3] += .12 * (_weave[np.ix_(ys, xs)] * cloth)[..., None]
     return Image.fromarray(np.clip(px, 0, 255).astype("uint8"), "RGBA")
 
 PERIOD = [120]

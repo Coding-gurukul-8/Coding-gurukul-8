@@ -206,17 +206,19 @@ def typed(img, full_layer, x0, text, font, nchars):
     wpx = int(font.getlength(text[:nchars])) + 2
     clip = full_layer.crop((0, 0, x0 + wpx, full_layer.size[1])); img.alpha_composite(clip, (0, 0)); return x0 + wpx
 
-BAYER = (np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]) / 15 - .5) * 5
+BAYER = (np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]) / 15 - .5) * 2
 
 def save_gif(frames, name, colors, dur, hold=0):
     rgb = [im.convert("RGB") for im in frames]; w, h = rgb[0].size
     picks = rgb[::max(1, len(rgb) // 12)]
     sheet = Image.new("RGB", (w, h * len(picks)))
     for i, im in enumerate(picks): sheet.paste(im, (0, h * i))
-    master = sheet.quantize(colors=225, method=Image.Quantize.MEDIANCUT, kmeans=2)
     keys = [SKIN, HAIR, HOOD, HOOD_D, CYAN, (255,255,255), (48,72,150), (250,204,21), (229,72,77), (52,211,153),
             (244,114,182), (56,189,248), (167,139,250), (245,158,11), (255,160,172), (70,46,34), (34,160,90), (220,38,38), (196,138,100), (178,112,82), (240,190,148), (46,86,148), (36,62,108), (84,120,180), (246,244,240)]
-    master.putpalette((master.getpalette()[:225 * 3] + [c for k in keys for c in k])[:768])
+    keys += [tuple(min(255, int(v * s)) for v in base) for base in ((96, 78, 156), (46, 86, 148), (218, 164, 130), (60, 40, 34))
+             for s in (.42, .54, .66, .76, .86, .96, 1.06, 1.16)]
+    master = sheet.quantize(colors=256 - len(keys), method=Image.Quantize.MEDIANCUT, kmeans=2)
+    master.putpalette((master.getpalette()[:(256 - len(keys)) * 3] + [c for k in keys for c in k])[:768])
     off = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w, None]
     pal = [Image.fromarray(np.clip(np.asarray(im) + off, 0, 255).astype("uint8")).quantize(palette=master, dither=Image.Dither.NONE) for im in rgb]
     ds = [dur] * len(frames); ds[-1] += hold
